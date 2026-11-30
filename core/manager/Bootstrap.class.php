@@ -198,30 +198,28 @@ class Bootstrap{
 
 	private function determinarPagina(){
 		/**
-		 * Determinar la página que se desea cargar
+		 * Determinar la página que se desea cargar.
+		 * Los enlaces llegan como ?pagina=...&option=...
+		 * El parámetro cifrado antiguo sigue aceptándose.
 		 */
 
-		if(isset($_REQUEST[$this->context->getVariable("enlace")])) {
-			$this->context->fabricaConexiones->crypto->decodificar_url($_REQUEST[$this->context->getVariable("enlace")]);
-			
-			if(isset($_REQUEST["redireccionar"])) {
-				$this->redireccionar();
-				return false;
-			}
-			if(isset($_REQUEST["pagina"])) {
-				return $_REQUEST["pagina"];
-			}else {
-				if(!isset($_REQUEST["action"])){
-					return "";
-				}else {
-					return "index";
-				}
-			}
-
-		}else {
-
-			return "index";
+		$enlace = $this->context->getVariable("enlace");
+		$teniaEnlace = isset($_REQUEST[$enlace]) && $_REQUEST[$enlace] !== "";
+		if ($teniaEnlace) {
+			$this->context->fabricaConexiones->crypto->decodificar_url($_REQUEST[$enlace]);
 		}
+
+		if(isset($_REQUEST["redireccionar"])) {
+			$this->redireccionar();
+			return false;
+		}
+		if(isset($_REQUEST["pagina"])) {
+			return $_REQUEST["pagina"];
+		}
+		if(!isset($_REQUEST["action"])){
+			return $teniaEnlace ? "" : "index";
+		}
+		return "index";
 	}
 
 	/**

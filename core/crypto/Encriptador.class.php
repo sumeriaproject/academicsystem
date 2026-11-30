@@ -24,11 +24,18 @@ class Encriptador{
 	}
 	
 	
-	function codificar_url($cadena,$enlace=""){       /*reemplaza valores + / */
-		$cadena=rtrim(strtr(AesCtr::encrypt($cadena,"", 256), '+/', '-_'), '='); 
-		$cadena=$enlace."=".$cadena;
-		return $cadena;
-	
+	function codificar_url($cadena,$enlace=""){
+		$cadena = ltrim((string)$cadena, "&");
+		$parametros = array();
+		parse_str($cadena, $parametros);
+		$consulta = http_build_query($parametros);
+
+		if (is_string($enlace) && strpos($enlace, "?") !== false) {
+			$base = substr($enlace, 0, strpos($enlace, "?") + 1);
+			return $base.$consulta;
+		}
+
+		return $consulta;
 	}
 	
 	/**
@@ -39,16 +46,19 @@ class Encriptador{
 	 */
 	
 	function decodificar_url($cadena)
-	{       /*reemplaza valores + / */
-		$cadena = AesCtr::decrypt(str_pad(strtr($cadena, '-_', '+/'), strlen($cadena) % 4, '=', STR_PAD_RIGHT),"",256);
-		
+	{
+		$cadena = (string)$cadena;
+		if (strpos($cadena, "=") === false) {
+			$cadena = AesCtr::decrypt(str_pad(strtr($cadena, '-_', '+/'), strlen($cadena) % 4, '=', STR_PAD_RIGHT),"",256);
+		}
+
 		parse_str($cadena,$matriz);
-		
+
 		foreach($matriz as $clave=>$valor)
 		{
-			$_REQUEST[$clave]=$valor;			
+			$_REQUEST[$clave]=$valor;
 		}
-		
+
 		return true;
 	}
 	
