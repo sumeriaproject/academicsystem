@@ -7,7 +7,7 @@
 	<meta name="apple-mobile-web-app-capable" content="yes" />
 	<!-- Apple devices fullscreen -->
 	<meta names="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-	
+
 	<title>Sistema Academico</title>
 
 	<!-- Bootstrap -->
@@ -35,6 +35,8 @@
 
 	<!-- multi select -->
 	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/multiselect/multi-select.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet">
 
 
 	<!-- jQuery -->
@@ -78,7 +80,7 @@
 	<!-- icheck -->
 	<script src="<?=$rutaTema?>/js/plugins/icheck/jquery.icheck.min.js"></script>
 
-	<script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+	<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
 
 	<!-- Theme framework -->
 	<script src="<?=$rutaTema?>/js/eakroko.min.js"></script>
@@ -98,7 +100,7 @@
 	<script src="<?=$rutaTema?>/js/plugins/multiselect/jquery.multi-select.js"></script>
 
 
-	
+
 	<!--[if lte IE 9]>
 		<script src="<?=$rutaTema?>/js/plugins/placeholder/jquery.placeholder.min.js"></script>
 		<script>
@@ -116,109 +118,43 @@
 </head>
 
 <body>
-	<div id="new-task" class="modal hide" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-		<div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-			<h3 id="myModalLabel">Add new task</h3>
-		</div>
-		<form action="#" class='new-task-form form-horizontal form-bordered'>
-			<div class="modal-body nopadding">
-				<div class="control-group">
-					<label for="tasktitel" class="control-label">Icon</label>
-					
-				</div>
-				<div class="control-group">
-					<label for="task-name" class="control-label">Task</label>
-					<div class="controls">
-						<input type="text" name="task-name">
-					</div>
-				</div>
-				<div class="control-group">
-					<label for="tasktitel" class="control-label"></label>
-					<div class="controls">
-						<label class="checkbox"><input type="checkbox" name="task-bookmarked" value="yep"> Mark as important</label>
-					</div>
-				</div>
-			</div>
-			<div class="modal-footer">
-				<input type="submit" class="btn btn-primary" value="Add task">
-			</div>
-		</form>
-
-	</div>
-	<!--div id="modal-user" class="modal hide">
-		<div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-			<h3 id="user-infos">Jane Doe</h3>
-		</div>
-		<div class="modal-body">
-			<div class="row-fluid">
-				<div class="span2">
-					<img src="<?=$rutaTema?>/img/demo/user-1.jpg" alt="">
-				</div>
-				<div class="span10">
-					<dl class="dl-horizontal" style="margin-top:0;">
-						<dt>Full name:</dt>
-						<dd>Jane Doe</dd>
-						<dt>Email:</dt>
-						<dd>jane.doe@janedoesemail.com</dd>
-						<dt>Address:</dt>
-						<dd>
-							<address> <strong>John Doe, Inc.</strong>
-								<br>
-								7195 JohnsonDoes Ave, Suite 320
-								<br>
-								San Francisco, CA 881234
-								<br> <abbr title="Phone">P:</abbr>
-								(123) 456-7890
-							</address>
-						</dd>
-						<dt>Social:</dt>
-						<dd>
-							<a href="#" class='btn'><i class="icon-facebook"></i></a>
-							<a href="#" class='btn'><i class="icon-twitter"></i></a>
-							<a href="#" class='btn'><i class="icon-linkedin"></i></a>
-							<a href="#" class='btn'><i class="icon-envelope"></i></a>
-							<a href="#" class='btn'><i class="icon-rss"></i></a>
-							<a href="#" class='btn'><i class="icon-github"></i></a>
-						</dd>
-					</dl>
-				</div>
-			</div>
-		</div>
-		<div class="modal-footer">
-			<button class="btn" data-dismiss="modal">Close</button>
-		</div>
-	</div-->
 	<div id="navigation">
 		<div class="container-fluid">
 			<a href="#" id="brand">SISTEMA DE INFORMACIÓN ACADÉMICO</a>
-			<a href="#" class="toggle-nav" rel="tooltip" data-placement="bottom" title="Toggle navigation"><i class="icon-reorder"></i></a>
-			<!--ul class='main-nav'>
+			<a href="#" class="toggle-nav" rel="tooltip" data-placement="bottom" title="">
+                <i class="material-icons md-36">menu</i>
+            </a>
+            <?php if ($rol == 3) {
+
+                /*$formSaraDataBoletin = "pagina=boletinFinal";
+                $formSaraDataBoletin.= "&option=verBoletin";
+                $formSaraDataBoletin.= "&curso=".$id_curso;
+                $formSaraDataBoletin.= "&sede=".$id_sede;
+                $formSaraDataBoletin.= "&grado=".$id_grado;
+                $formSaraDataBoletin = $this->context->fabricaConexiones->crypto->codificar_url($formSaraDataBoletin,$this->enlace);*/
+            ?>
+
+			<ul class='main-nav'>
 				<li class='active'>
 					<a href="index.html">
-						<span>General</span>
+						<span>Datos Personales</span>
 					</a>
 				</li>
 				<li>
 					<a href="index.html">
-						<span>Administrar Usuarios</span>
+						<span>Boletines</span>
 					</a>
-				</li>				
-			</ul-->
+				</li>
+			</ul>
+            <?php } ?>
+
 			<div class="user">
 				<ul class="icon-nav">
-						
+
 				</ul>
 				<div class="dropdown">
 					<a href="#" class='dropdown-toggle' data-toggle="dropdown">Bienvenido(a) <?=$userName?></a>
 					<ul class="dropdown-menu pull-right">
-						<!--li>
-							<a href="more-userprofile.html">Edit profile</a>
-						</li>
-						<li>
-							<a href="#">Account settings</a>
-						</li-->
 						<li>
 							<a href="<?=$linkEnd?>">Terminar Sesion</a>
 						</li>
@@ -229,32 +165,26 @@
 	</div>
 	<div class="container-fluid" id="content">
 		<div id="left">
-
-			
-			
-			<?php if(isset($salida["navigation"])){ include($salida["navigation"]); } ?>
-
-
-			
+            <?php if ($rol != 3) { ?>
+			<?php        if(isset($salida["navigation"])){ include($salida["navigation"]); } ?>
+            <?php } ?>
 		</div>
 		<div id="main">
-			<img class='banner-logo' src="http://www.ceruralrestrepo.com/sites/ceruralrestrepo.com/files/header.png">
-			
+			<img class='banner-logo' src="<?=$rutaTema?>/img/header.png">
 			<div class="container-fluid">
 					<?php if(isset($mensaje) && $mensaje<>""){  ?>
 					<div class="alert alert-info">
 						<h4>Mensaje:</h4>
 						<?=$mensaje?>
 					</div>
-					<?php } ?> 
-					
+					<?php } ?>
+
 			      <?php if(isset($salida["content_main"])){ include($salida["content_main"]); } ?>
 				  <div class="clear"></div>
 			</div>
 		</div>
 	</div>
-		
+
 	</body>
 
 	</html>
-

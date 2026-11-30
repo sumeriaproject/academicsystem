@@ -89,8 +89,6 @@ class SqlcontrolEvaluacion extends sql {
 		          $cadena_sql.="u.estado = 1 ";
 		        }
 				break;
-	
-
 			case "notas":
 				$cadena_sql="SELECT ";
 				$cadena_sql.="nf.id_nota_competencia ID, ";
@@ -133,10 +131,11 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="id_curso ='".$variable."' ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="us.id_subsistema = 3 ";
-        if($sufijo==""){
-          $cadena_sql.="AND ";
-          $cadena_sql.="u.estado = 1 ";
-        }
+                if($sufijo==""){
+                  $cadena_sql.="AND ";
+                  $cadena_sql.="u.estado = 1 ";
+                }
+                $cadena_sql.="ORDER BY u.apellido ASC ";
 				break;
 
 			case "estudiantes":
@@ -159,6 +158,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="us.id_subsistema = 3 ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="u.estado = 1 ";
+                $cadena_sql.="ORDER BY u.apellido ASC ";
 				break;
 
 			case "criteriosPorCompetencia":
@@ -192,7 +192,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="c.id_competencia ='".$variable."' ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="ca.estado <> 0 ";
-				break;				
+				break;
 
 			case "notasPorCompetencia":
 				$cadena_sql="SELECT ";
@@ -218,7 +218,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.=$prefijo."nota_competencia".$sufijo." ";
 				$cadena_sql.="WHERE ";
 				$cadena_sql.="id_competencia ='".$variable['competencia']."' ";
-				$cadena_sql.="AND "; 
+				$cadena_sql.="AND ";
 				$cadena_sql.="estado <> 0 ";
 				break;
 
@@ -230,7 +230,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.=$prefijo."nota_cualitativa".$sufijo." ";
 				$cadena_sql.="WHERE ";
 				$cadena_sql.="id_competencia ='".$variable['competencia']."' ";
-				$cadena_sql.="AND "; 
+				$cadena_sql.="AND ";
 				$cadena_sql.="estado <> 0 ";
 				break;
 
@@ -333,7 +333,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="id_estudiante ='".$variable['estudiante']."' ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="id_competencia ='".$variable['competencia']."' ";
-				break;	
+				break;
 
 			case "insertarNotaFinal":
 				$cadena_sql="INSERT INTO ";
@@ -431,6 +431,7 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="desempenio_basico BASICO, ";
 				$cadena_sql.="desempenio_alto ALTO, ";
 				$cadena_sql.="desempenio_superior SUPERIOR, ";
+				$cadena_sql.="periodo PERIODO, ";
 				$cadena_sql.="id_area ID_AREA ";
 				$cadena_sql.="FROM ";
 				$cadena_sql.=$prefijo."competencia ";
@@ -485,6 +486,8 @@ class SqlcontrolEvaluacion extends sql {
 				$cadena_sql.="c.id_area = '".$variable['area']."' ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="c.id_grado = '".$variable['grado']."' ";
+				$cadena_sql.="AND ";
+				$cadena_sql.="c.estado = 1 ";
 				break;
 
 			case "cursoByID":

@@ -1,6 +1,6 @@
 <?php
 class ArchivoConfiguracion{
-	
+
 	private static $instance;
 
 	/**
@@ -15,9 +15,9 @@ class ArchivoConfiguracion{
 	private function __construct(){
 
 		$this->conf=array();
-		$this->variable();		
+		$this->variable();
 	}
-	
+
 	public static function singleton()
 	{
 		if (!isset(self::$instance)) {
@@ -26,7 +26,7 @@ class ArchivoConfiguracion{
 		}
 		return self::$instance;
 	}
-	
+
 	public function setConectorDB($objeto){
 		$this->fabricaConexiones=$objeto;
 	}
@@ -44,7 +44,7 @@ class ArchivoConfiguracion{
 	 */
 
 	function variable() {
-			
+
 		require_once("core/crypto/Encriptador.class.php");
 		require_once("core/crypto/aes.class.php");
 		require_once("core/crypto/aesctr.class.php");
@@ -55,10 +55,10 @@ class ArchivoConfiguracion{
 	}
 
 	private function abrirArchivoConfiguracion($ruta=""){
-		
+
 		$site_config = $_SERVER["HTTP_HOST"];
 		$this->fp = fopen("config/".$site_config."/config.inc.php", "r");
-		
+
 		if (!$this->fp) {
 			return false;
 		}
@@ -79,7 +79,7 @@ class ArchivoConfiguracion{
 				case 5:
 					$this->conf["dbpuerto"] = $this->linea;
 					break;
-						
+
 				case 6:
 					$this->conf["dbnombre"] = $this->linea;
 					break;

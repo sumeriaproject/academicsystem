@@ -24,20 +24,20 @@
 		</h3>
 		<input type="hidden" name="formSaraData" value="<?php echo $formSaraDataActionList; ?>">
 	</form>
-  
-  <?php 
+
+  <?php
     $c=0;
     if(count($cursos) > 1) {
       while(isset($cursos[$c][0])){
-  ?>    
+  ?>
       <a class="btn <?=($cursos[$c]['ID']==$id_curso)?'btn-warning':''?>" href="<?=$formSaraDataList."&curso=".$cursos[$c]['ID']?>" ><?=$cursos[$c]['NAME']?></a>
-  <?php  
+  <?php
       $c++;
       }
-    }  
+    }
   ?>
-  
-  
+
+
 	<?php
   if(empty($mensajeCierre)):
 	$a=0;
@@ -55,7 +55,7 @@
 					<table class="table table-nomargin table-bordered">
 						<thead>
 							<tr>
-								<th class='small-columns' >ID</th>
+								<th class='small-columns' >Periodo</th>
 								<th>Competencia</th>
 								<th></th>
 							</tr>
@@ -67,7 +67,7 @@
 							$c=0;
 							while(isset($competenciasPorArea[$areas[$a]['ID']][$c][0])): ?>
 								<tr>
-									<td class='small-columns' ><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR']; ?></td>
+									<td class='small-columns' ><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['PERIODO']; ?></td>
 									<td><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['COMPETENCIA']; ?></td>
 									<td style="width: 200px;">
 										<span class="h-icons">
@@ -95,9 +95,8 @@
     <div class="alert alert-info">
       <?php echo $mensajeCierre; ?>
     </div>
-    
+
   <?php
   endif;
- 	?>  
+ 	?>
 </div>
-

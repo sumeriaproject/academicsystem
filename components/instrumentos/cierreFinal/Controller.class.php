@@ -136,8 +136,8 @@ class FuncioncierreFinal{
 
       $a = 0;
       $ypendtotal = 0;
-      
       while(isset($areas[$a][0])) {
+      
         
         if($ypendtotal>0) {
           $pdf->SetY($ypendtotal+4);
@@ -177,32 +177,37 @@ class FuncioncierreFinal{
           
           if($c == 5 ){
             $xc = $x;
-            $yc = $y+12;
-            $pdf->SetXY($xfirstc,$y+12);
+            $yc = $y+10;
+            $pdf->SetXY($xfirstc,$y+10);
             $xc = $xfirstc;
           }
           if($c == 10 ){
             $xc = $x;
-            $yc = $y+24;
-            $pdf->SetXY($xfirstc,$y+24);
+            $yc = $y+20;
+            $pdf->SetXY($xfirstc,$y+20);
             $xc = $xfirstc;
           }
 
-          $pdf->Cell(10,8,$competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR'],1,0,'C');
+          $pdf->Cell(10,6,$competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR'],1,0,'C');
+          
+          /*$pdf->SetXY($xc+10,$yc);
+          $pdf->Cell(5,8,'D',1,0,'C');*/
+          
+          /*$pdf->SetXY($xc+10,$yc+4);
+          $pdf->Cell(5,4,'V',1,0,'C');*/
+          
           $pdf->SetXY($xc+10,$yc);
-          $pdf->Cell(5,4,'D',1,0,'C');
-          $pdf->SetXY($xc+10,$yc+4);
-          $pdf->Cell(5,4,'V',1,0,'C');
-          $pdf->SetXY($xc+15,$yc);
-          $pdf->Cell(15,4,@$notasCompetencias[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["DESEMPENIO"],1,0,'C');
-          $pdf->SetXY($xc+15,$yc+4);
-
+          $pdf->Cell(15,6,@$notasCompetencias[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["DESEMPENIO"],1,0,'C');
+          
+          //$pdf->SetXY($xc+15,$yc+4);
           if(($nota_final*1) < 3 || empty($nota_final) ){
             $nota_final = "";
             $competenciasPendientes .= "[ ".$competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR']." ] "
                                       .$competencia."\n";
           }
-          $pdf->Cell(15,4,$nota_final,1,0,'C');
+          //$pdf->Cell(15,4,$nota_final,1,0,'C');
+          
+          
           $pdf->SetXY(($xc+36),$yc);
 
           $c++;
@@ -211,12 +216,15 @@ class FuncioncierreFinal{
         $xdef = $pdf->GetX(); //x inicial
         $ydef = $pdf->GetY(); //y inicial
 
-        $pdf->Cell(10,8,"DEF",1,0,'C');
+        $pdf->Cell(10,6,"DEF",1,0,'C');
+        
+        /*$pdf->SetXY($xdef+10,$ydef);
+        $pdf->Cell(5,8,'D',1,0,'C');*/
+        
+        /*$pdf->SetXY($xdef+10,$ydef+4);
+        $pdf->Cell(5,4,'V',1,0,'C');*/
+        
         $pdf->SetXY($xdef+10,$ydef);
-        $pdf->Cell(5,4,'D',1,0,'C');
-        $pdf->SetXY($xdef+10,$ydef+4);
-        $pdf->Cell(5,4,'V',1,0,'C');
-        $pdf->SetXY($xdef+15,$ydef);
 
         if(isset($notasDefEstudiante[$areas[$a]['ID']]['DESEMPENIO'])){
           $desempDef = $notasDefEstudiante[$areas[$a]['ID']]['DESEMPENIO'];
@@ -224,16 +232,15 @@ class FuncioncierreFinal{
           $desempDef = 'P';
         }
 
-        $pdf->Cell(15,4,$desempDef,1,0,'C');
-        $pdf->SetXY($xdef+15,$ydef+4);
-
+        $pdf->Cell(15,6,$desempDef,1,0,'C');
+        
+        /*$pdf->SetXY($xdef+15,$ydef+4);
         if(isset($notasDefEstudiante[$areas[$a]['ID']]['NOTA'])) {
           $notaDef = $notasDefEstudiante[$areas[$a]['ID']]['NOTA'];
         }else {
           $notaDef = 'P';
         }
-
-        $pdf->Cell(15,4,$notaDef,1,0,'C');
+        $pdf->Cell(15,4,$notaDef,1,0,'C');*/
 
         if(!empty($competenciasPendientes)) {
           $pdf->SetXY($x,$ydef+9);
@@ -242,7 +249,7 @@ class FuncioncierreFinal{
           $pdf->SetXY($x+21,$ydef+9);
           $pdf->MultiCell(174,4,$competenciasPendientes,0,'L');
           $ypend2 = $pdf->GetY();
-          $pdf->SetXY($x,$ydef+8+($ypend2-$ypend1));
+          $pdf->SetXY($x,$ydef+6+($ypend2-$ypend1));
           $ypendtotal = $pdf->GetY();
         }else {
           $pdf->SetXY($x,$y+7); //no tocar
@@ -260,7 +267,7 @@ class FuncioncierreFinal{
         }
         
         $yareafin = $pdf->GetY();
-        $pdf->Ln();
+        $pdf->Ln(4);
         $a++;
       }
       
@@ -279,15 +286,18 @@ class FuncioncierreFinal{
       $pdf->SetXY($xcomp,$ycomp+4);
 
       $pdf->Cell(10,8,"DEF",1,0,'C');
+      
+      /*$pdf->SetXY($xcomp+10,$ycomp+4);
+      $pdf->Cell(5,8,'D',1,0,'C');*/
+      
+     /* $pdf->SetXY($xcomp+10,$ycomp+8);
+      $pdf->Cell(5,4,'V',1,0,'C');*/
+      
       $pdf->SetXY($xcomp+10,$ycomp+4);
-      $pdf->Cell(5,4,'D',1,0,'C');
-      $pdf->SetXY($xcomp+10,$ycomp+8);
-      $pdf->Cell(5,4,'V',1,0,'C');
-      $pdf->SetXY($xcomp+15,$ycomp+4);
-
-      $pdf->Cell(15,4," ",1,0,'C');
-      $pdf->SetXY($xcomp+15,$ycomp+8);
-      $pdf->Cell(15,4," ",1,0,'C');
+      $pdf->Cell(20,8," ",1,0,'C');
+      
+      /*$pdf->SetXY($xcomp+15,$ycomp+8);
+      $pdf->Cell(15,4," ",1,0,'C');*/
 
       $pdf->SetXY($xcomp+36,$ycomp);
       $pdf->Cell(159,4,"OBSERVACION:",0,0,'L');

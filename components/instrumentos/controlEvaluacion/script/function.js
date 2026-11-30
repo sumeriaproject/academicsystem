@@ -29,7 +29,11 @@ function actualizarNotaCriterio(formSaraData,obj){
 		sum+=Number($(this).val())*Number($(this).attr('porcentaje')/100);
 	});
 
-	$("#not_final_"+estudiante).html(sum.toFixed(2));
+    if(sum > 0) {
+        $("#not_final_"+estudiante).html(sum.toFixed(2));
+    }else {
+        $("#not_final_"+estudiante).html("");
+    }
 
 	$.ajax({
 		type: 'GET',
@@ -39,14 +43,22 @@ function actualizarNotaCriterio(formSaraData,obj){
 			respuesta=jQuery.parseJSON(respuesta);
 			if(typeof respuesta.error=="undefined" || respuesta.error==""){
 				obj.css("background-color","#E1F5A9");
-				$("#not_final_"+estudiante).html(respuesta.notaFinal.toFixed(2));
+                if(respuesta.notaFinal != ""){
+				    $("#not_final_"+estudiante).html(respuesta.notaFinal.toFixed(2));
+                }else{
+                    $("#not_final_"+estudiante).html("");
+                }
 				if(respuesta.notaFinalPorcentaje!=""){
 					$("#not_final_porcentaje_"+estudiante).html(respuesta.notaFinalPorcentaje.toFixed(2));
 				}
 				$("#not_final_desempenio_"+estudiante).html(respuesta.desempenio);
 
 			}else{
-				$("#not_final_"+estudiante).html(sum.toFixed(2));
+                if(sum > 0) {
+				    $("#not_final_"+estudiante).html(sum.toFixed(2));
+                }else {
+                    $("#not_final_"+estudiante).html("");
+                }
 				$("#not_final_porcentaje_"+estudiante).html("");
 				$("#not_final_desempenio_"+estudiante).html("");
         		alert(respuesta.error);
@@ -74,4 +86,3 @@ function actualizarNotaCualitativa(formSaraData,obj){
 		}
 	});
 }
-

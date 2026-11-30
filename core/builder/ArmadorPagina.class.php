@@ -1,6 +1,6 @@
 <?php
 ini_set('display_errors', '0');
-if (isset($_REQUEST['kipu-development'])) {
+if (isset($_REQUEST['debug'])) {
     ini_set('display_errors', '1');
 }
 require_once("core/manager/Context.class.php");
@@ -37,20 +37,26 @@ class ArmadorPagina
             header("Cache-Control: cache");
         }
         $this->raizDocumento = $this->context->getVariable("raizDocumento");
-        echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> ';
-        echo "\n<html lang='es'>\n";
-        $this->encabezadoPagina();
+        $rol = $this->session->getValue('rol');
+
+        if($rol != 3) {
+            echo '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> ';
+            echo "\n<html lang='es'>\n";
+            $this->encabezadoPagina();
+        }
+
         $this->cuerpoPagina();
         echo "</html>\n";
     }
 
     private function encabezadoPagina()
     {
-        $htmlPagina = "<head>\n";
+        /*$htmlPagina = "<head>\n";
         $htmlPagina .= "<title>" . $this->context->getVariable("nombreAplicativo") . "</title>\n";
         $htmlPagina .= "<meta http-equiv='Content-Type' content='text/html; charset=utf-8' >\n";
         $htmlPagina .= "<link rel='shortcut icon' href='" . $this->host . $this->sitio . "/" . "favicon.ico' >\n";
-        echo $htmlPagina;
+        echo $htmlPagina;*/
+        echo "<link rel='shortcut icon' href='" . $this->host . $this->sitio . "/" . "favicon.ico' >\n";
         foreach ($this->bloques as $unBloque) {
             $this->incluirEstilosBloque($unBloque);
         }
@@ -61,12 +67,12 @@ class ArmadorPagina
         if (isset($_REQUEST["jquery"])) {
             $this->incluirFuncionReady($unBloque);
         }
-        echo "</head>\n";
+        //echo "</head>\n";
     }
 
     private function cuerpoPagina()
     {
-        echo "<body>\n";
+        //echo "<body>\n";
         if (isset($_REQUEST["tema"]) && $_REQUEST["tema"] <> "") {
             $this->context->setVariable("tema", $_REQUEST["tema"]);
         } else {
@@ -79,13 +85,20 @@ class ArmadorPagina
         $mensaje       = isset($_REQUEST["mensaje"]) ? $_REQUEST["mensaje"] : "";
         $nombreUsuario = $userName = $valor["nombreUsuario"];
         $linkFin       = $linkEnd = $valor["linkFinSesion"];
+        $rol           = $this->session->getValue('rol');
         $this->context->setVariable("linkEnd", $linkEnd);
+
+        if($rol == 3) {
+            $this->context->setVariable("tema", "vuetify");
+        }
+
         $rutaTema = $this->context->getVariable("host") . $this->context->getVariable("site") . "/theme/" . $this->context->getVariable("tema");
+
         foreach ($this->bloques as $unBloque) {
             $salida[$unBloque["seccion"]] = $this->incluirBloque($unBloque);
         }
         include($this->raizDocumentos . "/theme/" . $this->context->getVariable("tema") . "/template.php");
-        echo "</body>\n";
+        //echo "</body>\n";
     }
 
     private function variablesTema()
@@ -180,7 +193,7 @@ class ArmadorPagina
         echo "});\n";
         echo "</script>\n";
     }
-    
+
     private function armar_no_pagina($seccion, $cadena)
     {
         $this->la_cadena = $cadena . ' AND ' . $this->context->configuracion["prefijo"] . 'bloque_pagina.seccion="' . $seccion . '" ORDER BY ' . $this->context->configuracion["prefijo"] . 'bloque_pagina.posicion ASC';

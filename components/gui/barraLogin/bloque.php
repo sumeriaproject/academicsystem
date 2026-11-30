@@ -12,7 +12,7 @@ include_once("Sql.class.php");
 include_once("Lenguaje.class.php");
 
 if(class_exists('BloquebarraLogin') === false){
-	class BloquebarraLogin 
+	class BloquebarraLogin
 	{
 
 		var $nombreBloque;
@@ -30,12 +30,8 @@ if(class_exists('BloquebarraLogin') === false){
 			//El objeto de la clase Context debe ser único en toda la aplicación
 			$this->context=Context::singleton();
 
-
 			$ruta=$this->context->getVariable("raizDocumento");
 			$rutaURL=$this->context->getVariable("host").$this->context->getVariable("site");
-			
-			
-
 
 			if($esteBloque["grupo"]==""){
 				$ruta.="/components/".$esteBloque["nombre"]."/";
@@ -44,7 +40,7 @@ if(class_exists('BloquebarraLogin') === false){
 				$ruta.="/components/".$esteBloque["grupo"]."/".$esteBloque["nombre"]."/";
 				$rutaURL.="/components/".$esteBloque["grupo"]."/".$esteBloque["nombre"]."/";
 			}
-				
+
 			$this->context->setVariable("rutaBloque",$ruta);
 			$this->context->setVariable("rutaUrlBloque",$rutaURL);
 
@@ -59,28 +55,19 @@ if(class_exists('BloquebarraLogin') === false){
 
 			$nombreClaseLenguaje="Lenguaje".$esteBloque["nombre"];
 			$this->miLenguaje=new $nombreClaseLenguaje();
-
-
 		}
 
 		public function bloque(){
 
-			
-
-			if(isset($_REQUEST['botonCancelar'])&&$_REQUEST['botonCancelar']=="true"){
+			if(isset($_REQUEST['botonCancelar'])&&$_REQUEST['botonCancelar']=="true") {
 				$this->miFuncion->redireccionar("paginaPrincipal");
-			}else{
-					
-					
+			} else{
 				if(!isset($_REQUEST['action'])){
-
 					$this->miView->setSql($this->miSql);
 					$this->miView->setFuncion($this->miFuncion);
 					$this->miView->setLenguaje($this->miLenguaje);
 					$this->miView->frontera();
 				}else{
-
-
 					$this->miFuncion->setSql($this->miSql);
 					$this->miFuncion->setFuncion($this->miFuncion);
 					$this->miFuncion->setLenguaje($this->miLenguaje);

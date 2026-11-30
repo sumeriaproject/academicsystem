@@ -19,12 +19,12 @@ class Aplicacion{
 
 		$GLOBALS["configuracion"] = TRUE;
 		$this->miLanzador = new Bootstrap();
-		
+
 		do{
 			if(isset($_REQUEST["recargar"])){
 				unset($_REQUEST["recargar"]);
 			}
-			$this->miLanzador->iniciar();			
+			$this->miLanzador->iniciar();
 		}while(isset($_REQUEST["recargar"]));
 	}
 
@@ -34,5 +34,3 @@ class Aplicacion{
  * Iniciar la aplicacion.
  */
 $miAplicacion = new Aplicacion();
-
-?>

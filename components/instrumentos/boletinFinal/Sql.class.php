@@ -79,8 +79,39 @@ class SqlboletinFinal extends sql {
 				$cadena_sql.="us.id_subsistema = 3 ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="u.estado = 1 ";
+                $cadena_sql.="ORDER BY ";
+				$cadena_sql.="u.apellido ";
 				break;
 
+            case "estudianteConCurso":
+				$cadena_sql="SELECT ";
+				$cadena_sql.="u.id_usuario ID, ";
+				$cadena_sql.="u.nombre NOMBRE, ";
+				$cadena_sql.="u.nombre2 NOMBRE2, ";
+				$cadena_sql.="u.usuario CODIGO, ";
+				$cadena_sql.="u.apellido APELLIDO, ";
+				$cadena_sql.="u.apellido2 APELLIDO2, ";
+                $cadena_sql.="c.id_curso CURSO, ";
+                $cadena_sql.="c.id_sede SEDE, ";
+                $cadena_sql.="c.id_grado GRADO ";
+				$cadena_sql.="FROM ";
+				$cadena_sql.=$prefijo."usuario u ";
+				$cadena_sql.="INNER JOIN ";
+				$cadena_sql.=$prefijo."usuario_subsistema us ";
+				$cadena_sql.="ON us.id_usuario=u.id_usuario ";
+				$cadena_sql.="INNER JOIN ";
+				$cadena_sql.=$prefijo."usuario_curso uc ";
+				$cadena_sql.="ON uc.id_usuario=u.id_usuario ";
+                $cadena_sql.="INNER JOIN ";
+				$cadena_sql.=$prefijo."curso c ";
+				$cadena_sql.="ON c.id_curso=uc.id_curso ";
+				$cadena_sql.="WHERE ";
+                $cadena_sql.="u.id_usuario ='".$variable."' ";
+                $cadena_sql.="AND ";
+				$cadena_sql.="us.id_subsistema = 3 ";
+				$cadena_sql.="AND ";
+				$cadena_sql.="u.estado = 1 ";
+				break;
 
 			case "criteriosPorCompetencia":
 				$cadena_sql="SELECT ";
@@ -97,6 +128,8 @@ class SqlboletinFinal extends sql {
 				$cadena_sql.="c.id_competencia ='".$variable."' ";
 				$cadena_sql.="AND ";
 				$cadena_sql.="ce.estado <> 0 ";
+                $cadena_sql.="AND ";
+				$cadena_sql.="c.estado = 1 ";
 				break;
 
 			case "notasPorCompetencia":
@@ -210,7 +243,8 @@ class SqlboletinFinal extends sql {
 
 			case "cursos":
 				$cadena_sql="SELECT ";
-				$cadena_sql.="id_curso ID ";
+				$cadena_sql.="id_curso ID, ";
+				$cadena_sql.="nombre NAME ";
 				$cadena_sql.="FROM ";
 				$cadena_sql.=$prefijo."curso ";
 				$cadena_sql.="WHERE ";
@@ -246,11 +280,18 @@ class SqlboletinFinal extends sql {
 				$cadena_sql.="desempenio_basico BASICO, ";
 				$cadena_sql.="desempenio_alto ALTO, ";
 				$cadena_sql.="desempenio_superior SUPERIOR, ";
-				$cadena_sql.="id_area ID_AREA ";
+				$cadena_sql.="id_area ID_AREA, ";
+                $cadena_sql.="periodo PERIODO ";
 				$cadena_sql.="FROM ";
 				$cadena_sql.=$prefijo."competencia ";
 				$cadena_sql.="WHERE ";
-				$cadena_sql.="id_grado ='".$variable."' ";
+				$cadena_sql.="id_grado ='".$variable['grado']."' ";
+                if(isset($variable['periodo'])) {
+                    $cadena_sql.="AND ";
+                    $cadena_sql.="periodo ='".$variable['periodo']."' ";
+                }
+                $cadena_sql.="AND ";
+				$cadena_sql.="estado = 1 ";
 				$cadena_sql.="ORDER BY periodo ASC ";
 				break;
 
@@ -268,6 +309,8 @@ class SqlboletinFinal extends sql {
 				$cadena_sql.=$prefijo."competencia ";
 				$cadena_sql.="WHERE ";
 				$cadena_sql.="id_competencia ='".$variable."' ";
+                $cadena_sql.="AND ";
+				$cadena_sql.="estado = 1 ";
 				break;
 
 			case "cursoByID":

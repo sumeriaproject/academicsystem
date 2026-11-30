@@ -19,7 +19,7 @@
       </select>
       AÑO
       <select name="anio" onchange="this.form.submit()" >
-        <?php for($a=2015; $a<=2018; $a++): ?>
+        <?php for($a=2015; $a<=2022; $a++): ?>
           <option  <?=($a==$anio)?"selected":""?> value="<?php echo $a; ?>" >
             <?php echo $a; ?>
           </option>

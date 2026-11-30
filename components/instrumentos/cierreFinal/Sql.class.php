@@ -97,6 +97,7 @@ class SqlcierreFinal extends sql {
 				$cadena_sql.=$prefijo."competencia ";
 				$cadena_sql.="WHERE ";
 				$cadena_sql.="id_grado ='".$variable."' ";
+                $cadena_sql.="AND estado ='1' ";
 				$cadena_sql.="ORDER BY periodo ASC ";
 				break;
 

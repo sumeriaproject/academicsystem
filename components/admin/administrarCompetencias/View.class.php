@@ -79,8 +79,16 @@ class ViewadministrarCompetencias{
 		$id_grado = "2"; //corregir esto para q las areas correspondan al grado  
 		$cadena_sql = $this->sql->get("areas",$id_grado);
 		$areas2 = $this->resource->execute($cadena_sql,"busqueda");
+		
+		$id_grado = "11"; //corregir esto para q las areas correspondan al grado  
+		$cadena_sql = $this->sql->get("areas",$id_grado);
+		$areas3 = $this->resource->execute($cadena_sql,"busqueda");
 
-		$areas = array_merge($areas,$areas2);
+		$areas = array_merge($areas,$areas2,$areas3);
+		
+		// Sorting the array alphabetically
+		ksort($areas);
+		
 
 		$formSaraDataAction  = "bloque=administrarCompetencias";
 		$formSaraDataAction .= "&bloqueGrupo=admin";
@@ -156,7 +164,14 @@ class ViewadministrarCompetencias{
 		$cadena_sql = $this->sql->get("areas",$id_grado);
 		$areas2 = $this->resource->execute($cadena_sql,"busqueda");
 
-		$areas = array_merge($areas,$areas2);
+		$id_grado = "11"; //corregir esto para q las areas correspondan al grado  
+		$cadena_sql = $this->sql->get("areas",$id_grado);
+		$areas3 = $this->resource->execute($cadena_sql,"busqueda");
+
+		$areas = array_merge($areas,$areas2,$areas3);
+		
+		// Sorting the array alphabetically
+		ksort($areas);
 		
 		$formSaraDataAction="bloque=administrarCompetencias";
 		$formSaraDataAction.="&bloqueGrupo=admin";

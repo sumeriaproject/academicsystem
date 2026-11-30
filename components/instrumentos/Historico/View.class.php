@@ -77,16 +77,14 @@ class ViewHistorico{
 
 	function showBoletin($variable){
 
-   	//1.Rescato el listado de competencias para el grado actual
-    $cadenaSql=$this->sql->get("competencias",$variable['grado']);
-    $competencias=$this->resource->execute($cadenaSql,"busqueda");
-    $competenciasPorArea=$this->sorter->orderMultiKeyBy($competencias,"ID_AREA");
-
-
-    //2.Consulto el listado de areas para el grado actual
-    $cadenaSql=$this->sql->get("areas",$variable['grado']);
-    $areas=$this->resource->execute($cadenaSql,"busqueda");
-
+       	//1.Rescato el listado de competencias para el grado actual
+        $cadenaSql=$this->sql->get("competencias",$variable['grado']);
+        $competencias=$this->resource->execute($cadenaSql,"busqueda");
+        $competenciasPorArea=$this->sorter->orderMultiKeyBy($competencias,"ID_AREA");
+        
+        //2.Consulto el listado de areas para el grado actual
+        $cadenaSql=$this->sql->get("areas",$variable['grado']);
+        $areas=$this->resource->execute($cadenaSql,"busqueda");
 
 		//2.Consultar nombres Sede, Curso, Area
 		$cadenaSql=$this->sql->get("sedeByID",$variable['sede']);
@@ -100,17 +98,11 @@ class ViewHistorico{
 		$cadenaSql=$this->sql->get("estudianteByID",$variable['estudiante']);
 		$estudianteByID=$this->resource->execute($cadenaSql,"busqueda");
 
-
 		//6. Consulto las notas finales de los estudiante
 		$cadenaSql=$this->sql->get("notasFinalesPorEstudiante",$variable);
 		$notasFinalesPorEstudiante=$this->resource->execute($cadenaSql,"busqueda");
     //6.1 Organizar por competencias
 		$notaEstudiante=$this->sorter->orderKeyBy($notasFinalesPorEstudiante,"COMPETENCIA");
-
-   /*echo "<pre>";
-    var_dump($notasFinalesPorEstudiante);
-    echo "</pre>";*/
-
 
 		$formSaraDataBoletin="jxajax=Historico";
 		$formSaraDataBoletin.="&bloque=Historico";
@@ -127,19 +119,16 @@ class ViewHistorico{
 	function showList(){
 
 		//1.Consulto el listado de sedes y grados permitidos para el usuario
-
 		$grados = $this->controlAcceso->getGrados();
 		$sedes  = $this->controlAcceso->getSedes();
 
 		//2. Valores actuales
-
 		$keysGrados = array_keys($grados);
 		$keysSedes  = array_keys($sedes);
 
 		$id_grado   = isset($_REQUEST['grado'])?$_REQUEST['grado']:array_shift($keysGrados);
 		$id_sede    = isset($_REQUEST['sede'])?$_REQUEST['sede']:array_shift($keysSedes);
       	$anio       = isset($_REQUEST['anio'])?$_REQUEST['anio']:'2015';
-
 
 		//3.Consulto el curso asociado a la sede y grado, inicialmente solo existe un curso para cada grado y sede
 		//  por consiguiente la consulta solo debe arrojar un registro.
@@ -160,7 +149,6 @@ class ViewHistorico{
 		$cadenaSql=$this->sql->get("cursoByID",$id_curso);
 		$cursoByID=$this->resource->execute($cadenaSql,"busqueda");
 		$cursoByID=$cursoByID[0];
-
 
 		$formSaraDataActionList="bloque=Historico";
 		$formSaraDataActionList.="&bloqueGrupo=instrumentos";
@@ -206,8 +194,6 @@ class ViewHistorico{
 		$formSaraDataPrintControl.="&anio=".$anio;
 		$formSaraDataPrintControl=$this->context->fabricaConexiones->crypto->codificar_url($formSaraDataPrintControl,$this->enlace);
 
-
-
 		$formSaraDataPrintLote="bloque=Historico";
 		$formSaraDataPrintLote.="&bloqueGrupo=instrumentos";
 		$formSaraDataPrintLote.="&action=Historico";
@@ -220,7 +206,4 @@ class ViewHistorico{
 		include_once($this->ruta."/html/estudiantesPorCurso.php");
 	}
 
-
-
 }
-?>

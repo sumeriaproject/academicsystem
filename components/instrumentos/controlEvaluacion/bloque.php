@@ -11,8 +11,10 @@ include_once("Funcion.class.php");
 include_once("Sql.class.php");
 include_once("Lenguaje.class.php");
 
+
+
 if(class_exists('BloquecontrolEvaluacion') === false){
-	class BloquecontrolEvaluacion 
+	class BloquecontrolEvaluacion
 	{
 
 		var $nombreBloque;
@@ -27,14 +29,14 @@ if(class_exists('BloquecontrolEvaluacion') === false){
 
 			$ruta    = $this->context->getVariable("raizDocumento");
 			$rutaURL = $this->context->getVariable("host").$this->context->getVariable("site");
-			
+
 			if(!isset($_REQUEST['anio']))
 			{
 				$this->year = $this->context->getVariable("anio");
 			}else
 			{
 				$this->year = $_REQUEST['anio'];
-			}			
+			}
 
 			if($esteBloque["grupo"]==""){
 				$ruta.="/components/".$esteBloque["nombre"]."/";
@@ -43,7 +45,7 @@ if(class_exists('BloquecontrolEvaluacion') === false){
 				$ruta.="/components/".$esteBloque["grupo"]."/".$esteBloque["nombre"]."/";
 				$rutaURL.="/components/".$esteBloque["grupo"]."/".$esteBloque["nombre"]."/";
 			}
-				
+
 			$this->context->setVariable("rutaBloque",$ruta);
 			$this->context->setVariable("rutaUrlBloque",$rutaURL);
 
@@ -68,14 +70,14 @@ if(class_exists('BloquecontrolEvaluacion') === false){
 
 		public function bloque(){
 			if(!isset($_REQUEST['action'])){
-				$this->miView->activeYear = $this->year;        
+				$this->miView->activeYear = $this->year;
 				$this->miView->html();
 			}else{
 				$this->miFuncion->setSql($this->miSql);
 				$this->miFuncion->setFuncion($this->miFuncion);
 				$this->miFuncion->setView($this->miView);
 				$this->miFuncion->setLenguaje($this->miLenguaje);
-				$this->miFuncion->activeYear = $this->year;    
+				$this->miFuncion->activeYear = $this->year;
 				$this->miFuncion->action();
 			}
 		}

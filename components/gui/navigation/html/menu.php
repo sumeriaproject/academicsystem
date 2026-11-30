@@ -8,7 +8,7 @@ foreach($menuList as $key=>$submenu){
 		<ul class="subnav-menu">
 			<?php
 				foreach($submenu as $namesubmenu=>$value){
-			?>	
+			?>
 					<li>
 						<a  href="<?=$this->makeURL($value['PARAMETRO'],$value['PAGINA'])?>">
 							<i class="icon-plus"></i>
@@ -16,15 +16,12 @@ foreach($menuList as $key=>$submenu){
 						</a>
 					</li>
 
-			<?php								
+			<?php
 				}
 			?>
 		</ul>
-	</div>							
+	</div>
 	
-
-<?php								
+<?php
 }
-?>	
-
-
+?>

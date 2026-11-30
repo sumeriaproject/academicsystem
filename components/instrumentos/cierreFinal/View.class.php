@@ -103,6 +103,7 @@ class ViewcierreFinal{
 
     //Consulto el listado de sedes y grados permitidos para el usuario
       $courses = $this->controlAcceso->getAccesoCompleto();
+      //echo "<pre>"; var_dump($courses); echo "</pre>"; 
       $sedes = $this->controlAcceso->getSedes();
 
     //Consulto el listado de estudiantes organizados por curso
@@ -140,19 +141,15 @@ class ViewcierreFinal{
 
           if(is_array($notas)) {
 
-           $notas = $this->sorter->orderMultiTwoKeyBy($notas,"IDCURSO","ESTUDIANTE");
-
+            $notas = $this->sorter->orderMultiTwoKeyBy($notas,"IDCURSO","ESTUDIANTE");
             foreach($notas[$idcourse] as $idestudiante => $notasestudiante) {
-
               $numeroDeNotas = count($notasestudiante);
-
               if($numeroDeNotas < $numeroDeCompetencias) {
                 $courses[$idsede][$idcourse]["ESTUDIANTES_PENDIENTES"][] = $idestudiante;
               }else {
                 $courses[$idsede][$idcourse]["ESTUDIANTES_ALDIA"][]      = $idestudiante;
               }
             }
-
           }
 
           $formSaraData  = "action=cierreFinal";

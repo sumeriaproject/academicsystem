@@ -121,7 +121,7 @@ class ViewcontrolEvaluacion{
 		$formSaraDataUrl .= "&sede=".$_REQUEST['sede'];
 		$formSaraDataUrl  = $this->context->fabricaConexiones->crypto->codificar_url($formSaraDataUrl,$this->enlace);
 
-		switch($areaByID['TIPO']) 
+		switch($areaByID['TIPO'])
 		{
 			case 'CRITERIOS':
 				//4. Consulto los criterios de evaluacion para el area a la que pertenece la competencia
@@ -155,7 +155,7 @@ class ViewcontrolEvaluacion{
 
    				include_once($this->ruta."/html/notasPorCompetenciaCriterios.php");
 			break;
-			case 'CUALITATIVA':
+			case 'CUALITATIVO':
 
 				$cadenaSql = $this->sql->get("cualitativasPorCompetencia",$_REQUEST['competencia']);
 				$cualitativasPorCompetencia = $this->resource->execute($cadenaSql,"busqueda");
@@ -204,9 +204,9 @@ class ViewcontrolEvaluacion{
 
 		$cadenaSql = $this->sql->get("cursos",array("GRADO"=>$id_grado,"SEDE"=>$id_sede));
 		$cursos    = $this->resource->execute($cadenaSql,"busqueda");
-		
-    // Toma el primero curso por defecto 
-    $id_curso  = isset($_REQUEST['curso'])?$_REQUEST['curso']:$cursos[0]['ID'];
+
+        // Toma el primero curso por defecto si no esta en el request
+        $id_curso  = isset($_REQUEST['curso'])?$_REQUEST['curso']:$cursos[0]['ID'];
 
 		//Validación calendario
 		/* $abierto = $this->calendario->getEvento($id_curso,"notas");
@@ -214,12 +214,12 @@ class ViewcontrolEvaluacion{
 		$mensajeCierre = $this->calendario->getMensaje("notas");
 		}*/
 
-    $formSaraDataList="pagina=controlEvaluacion";
+        $formSaraDataList="pagina=controlEvaluacion";
 		$formSaraDataList.="&option=list";
 		$formSaraDataList.="&sede=".$id_sede;
-		$formSaraDataList.="&grado=".$id_grado;    
+		$formSaraDataList.="&grado=".$id_grado;
 		$formSaraDataList=$this->context->fabricaConexiones->crypto->codificar_url($formSaraDataList,$this->enlace);
-     
+
 		//4.Consulto el listado de areas para el grado actual
 		$cadenaSql = $this->sql->get("areas",$id_grado);
 		$areas     = $this->resource->execute($cadenaSql,"busqueda");

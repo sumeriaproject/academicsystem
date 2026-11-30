@@ -107,16 +107,33 @@ class FuncioncontrolEvaluacion
         $cadenaSql = $this->sql->get("notaPorCualitativa",$variable);
         $notaPorCualitativa = $this->resource->execute($cadenaSql,"busqueda");
 
+        //Consultar nombre cualitatica
+        $cadenaSql = $this->sql->get("cualitativasPorCompetencia",$variable['competencia']);
+        $cualitativa = $this->resource->execute($cadenaSql,"busqueda");
+        $cualitativa = $this->sorter->orderKeyBy($cualitativa,"ID");
+
+        $variable['nota_final'] = $cualitativa[$variable['nota']]['ABREVIACION'];
+        $variable['nota_porcentual'] = '100';
+        $variable['desempenio'] = $cualitativa[$variable['nota']]['ABREVIACION'];
+
         //Si ya existe, actualizarNota
         if(is_array($notaPorCualitativa)){
             $cadenaSql = $this->sql->get("actualizarNotaCualitativa",$variable);
             $notaPorCualitativa = $this->resource->execute($cadenaSql,"");
+
+            $cadenaSql = $this->sql->get("actualizarNotaFinal",$variable);
+            $notaFinal = $this->resource->execute($cadenaSql,"");
+
             $respuesta->status = true;
         }
         //Si no existe insertar
         else{
             $cadenaSql = $this->sql->get("insertarNotaCualitativa",$variable);
             $notaPorCualitativa = $this->resource->execute($cadenaSql,"");
+
+            $cadenaSql = $this->sql->get("insertarNotaFinal",$variable);
+            $notaFinal = $this->resource->execute($cadenaSql,"");
+
             $respuesta->status = true;
         }
 
@@ -126,12 +143,12 @@ class FuncioncontrolEvaluacion
     }
 
     function showNotasXML()
-    {   
+    {
         $unBloque = [
                         'nombre' => 'controlEvaluacion',
                         'grupo' => 'instrumentos'
                     ];
-        
+
         ob_start();
             include_once($this->ruta."/css/Estilo.php");
             $this->view->showNotas();
@@ -153,36 +170,37 @@ class FuncioncontrolEvaluacion
 
             //5.1 Para poder calcular la sumatoria, todos los criterios deben tener la correspondiente nota
 
-            $cadenaSql= $this->sql->get("criteriosPorCompetencia",$competencia);
-            $criteriosPorCompetencia= $this->resource->execute($cadenaSql,"busqueda");
+            $cadenaSql = $this->sql->get("criteriosPorCompetencia",$competencia);
+            $criteriosPorCompetencia = $this->resource->execute($cadenaSql,"busqueda");
 
-            $variable['competencia']= $competencia;
-            $variable['estudiante']= $estudiante;
+            $variable['competencia'] = $competencia;
+            $variable['estudiante'] = $estudiante;
 
-            $cadenaSql= $this->sql->get("notasPorEstudianteyCompetencia",$variable);
+            $cadenaSql = $this->sql->get("notasPorEstudianteyCompetencia",$variable);
             $notasPorEstudianteyCompetencia= $this->resource->execute($cadenaSql,"busqueda");
             $notasPorEstudianteyCompetencia= $this->sorter->orderKeyBy($notasPorEstudianteyCompetencia,"CRITERIO");
 
-            $criteriosPendientes=0;
-            $i=0;
-            $notaFinal=0;
+            $criteriosPendientes = 0;
+            $i = 0;
+            $notaFinal = 0;
+
             while(isset($criteriosPorCompetencia[$i][0])){
-                if(!isset($notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]) || $notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]['NOTA']==""){
+                if(!isset($notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]) || $notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]['NOTA'] == ""){
                     $criteriosPendientes++;
                 }else{
-                    $notaFinal= $notaFinal+($notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]['NOTA'])*($criteriosPorCompetencia[$i]['PORCENTAJE'])/100;
+                    $notaFinal = $notaFinal+($notasPorEstudianteyCompetencia[$criteriosPorCompetencia[$i]['ID']]['NOTA'])*($criteriosPorCompetencia[$i]['PORCENTAJE'])/100;
                 }
-            $i++;
+                $i++;
             }
-            if($criteriosPendientes==0){
+            if( $criteriosPendientes == 0 ) {
 
-                $respuesta->notaFinal=round($notaFinal,2);
-                $respuesta->notaFinalPorcentaje= $notaFinal*100/5;
-                $respuesta->notaFinalPorcentaje=round($respuesta->notaFinalPorcentaje,2);
+                $respuesta->notaFinal = round($notaFinal,2);
+                $respuesta->notaFinalPorcentaje = $notaFinal*100/5;
+                $respuesta->notaFinalPorcentaje =round($respuesta->notaFinalPorcentaje,2);
 
                 //no esta dinamico
 
-                if(($respuesta->notaFinalPorcentaje)*1>=100){
+                if(($respuesta->notaFinalPorcentaje) *1 >= 100){
                     $respuesta->desempenio = "Superior";
                 }
                 elseif(($respuesta->notaFinalPorcentaje)*1>=80 && ($respuesta->notaFinalPorcentaje)*1<100){
@@ -192,9 +210,9 @@ class FuncioncontrolEvaluacion
                     $respuesta->desempenio = "Basico";
                 }
 
-            }else{
+            } else{
                 $respuesta->desempenio = "";
-                $respuesta->notaFinal = $notaFinal;
+                $respuesta->notaFinal = "";
                 $respuesta->notaFinalPorcentaje = "";
             }
 
@@ -207,7 +225,7 @@ class FuncioncontrolEvaluacion
         $notaFinal = $this->resource->execute($cadenaSql,"busqueda");
 
         if(is_array($notaFinal)){
-            $variable['id_nota_final'] = $notaFinal[0]['ID'];
+            //$variable['id_nota_final'] = $notaFinal[0]['ID'];
             $cadenaSql = $this->sql->get("actualizarNotaFinal",$variable);
             $notaFinal = $this->resource->execute($cadenaSql,"");
         }else{
@@ -215,7 +233,7 @@ class FuncioncontrolEvaluacion
             $notaFinal = $this->resource->execute($cadenaSql,"");
         }
 
-        $respuesta->status=true;
+        $respuesta->status = true;
         return $respuesta;
     }
 
@@ -262,7 +280,6 @@ class FuncioncontrolEvaluacion
                     echo json_encode($result);
                     return false;
                 }
-                $result = $this->calcularNotasFinales($_REQUEST['estudiante'],$_REQUEST['competencia']);
                 echo json_encode($result);
             break;
 
@@ -313,8 +330,8 @@ class FuncioncontrolEvaluacion
 
         $cadenaSql = $this->sql->get("notasCriteroPorCurso",$variable['curso']);
         $notasPorCurso = $this->resource->execute($cadenaSql,"busqueda");
-        $notasPorCurso = $this->sorter->orderTwoKeyBy($notasPorCurso,"ESTUDIANTE","COMPETENCIA");       
-        
+        $notasPorCurso = $this->sorter->orderTwoKeyBy($notasPorCurso,"ESTUDIANTE","COMPETENCIA");
+
         $cadenaSql = $this->sql->get("notasDefinitivasPorCurso",$variable['curso']);
         $notasDefinitivas = $this->resource->execute($cadenaSql,"busqueda");
         $notasDefinitivas = $this->sorter->orderTwoKeyBy($notasDefinitivas,"ESTUDIANTE","AREA");
@@ -328,7 +345,7 @@ class FuncioncontrolEvaluacion
         $areas = $this->resource->execute($cadenaSql,"busqueda");
         $areas = $this->sorter->orderKeyBy($areas,"ID");
 
-        /*switch($areaByID['TIPO']) 
+        /*switch($areaByID['TIPO'])
         {
             case 'CRITERIOS':
 
@@ -340,7 +357,7 @@ class FuncioncontrolEvaluacion
                 $cadenaSql = $this->sql->get("notasCualitativaPorCurso",$variable['curso']);
                 $notasPorCurso = $this->resource->execute($cadenaSql,"busqueda");
                 $notasPorCurso = $this->sorter->orderTwoKeyBy($notasPorCurso,"ESTUDIANTE","COMPETENCIA");
-               
+
             break;
         }*/
         $imageFolder = $this->context->getVariable("raizDocumento").'/images/';
@@ -365,7 +382,7 @@ class FuncioncontrolEvaluacion
         $pdf->Cell(190,5,"CENTRO EDUCATIVO RURAL DE RESTREPO - ".$this->activeYear,0,0,'C');
         $pdf->Ln();
         $pdf->SetFont('Arial','I',10);
-        $pdf->Cell(190,5,"DANE 150606000393",0,0,'C');
+        $pdf->Cell(190,5,"DANE 250606000169",0,0,'C');
         $pdf->Cell(60,5,utf8_decode("Sede: ".$sedeByID['NOMBRE']),0,0,'C');
         $pdf->Cell(20,5,utf8_decode("Grado: ".$cursoByID['NOMBRE']),0,0,'C');
 
@@ -376,12 +393,14 @@ class FuncioncontrolEvaluacion
         $pdf->SetFont('Arial','',5);
         $pdf->SetX(65);
 
+
+
         foreach($competenciasPorArea as $areaKey => $competencias){
 
             $numCompArea = count($competenciasPorArea[$areaKey]);
             $areaType    = $areas[$areaKey]['TIPO'];
 
-            if($areaType == 'CRITERIOS') 
+            if($areaType == 'CRITERIOS')
             {
                 $areaCellWidth = ($grid_w * ($numCompArea + 1)) ; //mas 1 de la nota definitiva
             }
@@ -407,15 +426,29 @@ class FuncioncontrolEvaluacion
         //Codigos competencias
         $pdf->SetX(65);
 
+        $i = 1;
         foreach($competenciasPorArea as $areaKey => $competencias){
+          if(isset($_REQUEST['debug'])) {
+            echo '<br>' . $areas[$areaKey]['AREA'] . $areas[$areaKey]['TIPO'];
+          }
+            $areaType    = $areas[$areaKey]['TIPO'];
+
             foreach($competencias as $competencia){
+
+                if(isset($_REQUEST['debug'])) {
+                  echo '<br>' . $i . '-'. $competencia["IDENTIFICADOR"];
+                  if($i == 11){
+                    var_dump($competencia);
+                  }
+                }
                 $pdf->Cell($grid_w,6,$competencia["IDENTIFICADOR"],1,0,'C');
             }
 
-            if($areaType == 'CRITERIOS') 
+            if($areaType == 'CRITERIOS')
             {
                 $pdf->Cell($grid_w,6,'D',1,0,'C');
-            }    
+            }
+            $i++;
         }
 
         $pdf->Ln();
@@ -424,14 +457,16 @@ class FuncioncontrolEvaluacion
 
         $a=0;
         while(isset($estudiantesPorCurso[$a][0])){
+
           $pdf->SetFont('Arial','',7);
           $nombreEstudiante = $estudiantesPorCurso[$a]['APELLIDO']." ".$estudiantesPorCurso[$a]['APELLIDO2']." ";
           $nombreEstudiante .= $estudiantesPorCurso[$a]['NOMBRE']." ".$estudiantesPorCurso[$a]['NOMBRE2']." ";
           $pdf->Cell(55,5,utf8_decode($nombreEstudiante),1);
 
           $pdf->SetFont('Arial','',$grid_fz);
-          
+
           foreach($competenciasPorArea as $key => $value){
+            $areaType    = $areas[$key]['TIPO'];
             foreach($value as $competencia){
               $desempenio = @$notasPorCurso[$estudiantesPorCurso[$a]['ID']][$competencia["ID"]]['DESEMPENIO'];
               if( $desempenio == "Alto"){
@@ -448,10 +483,10 @@ class FuncioncontrolEvaluacion
               }
               @$pdf->Cell($grid_w,5,$notasPorCurso[$estudiantesPorCurso[$a]['ID']][$competencia["ID"]]['NOTA_FINAL'],1,0,'C',true);
             }
-            if($areaType == 'CRITERIOS') 
+            if($areaType == 'CRITERIOS')
             {
                 @$pdf->Cell($grid_w,5,$notasDefinitivas[$estudiantesPorCurso[$a]['ID']][$key]['NOTA'],1,0,'C',true);
-            }    
+            }
           }
 
           $pdf->Ln();
