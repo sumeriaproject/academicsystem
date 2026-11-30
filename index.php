@@ -1,4 +1,5 @@
 <?php
+mysqli_report(MYSQLI_REPORT_OFF);
 require_once("core/manager/Bootstrap.class.php");
 
 class Aplicacion{

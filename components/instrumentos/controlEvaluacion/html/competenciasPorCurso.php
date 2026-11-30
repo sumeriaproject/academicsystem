@@ -27,7 +27,7 @@
 
   <?php
     $c=0;
-    if(count($cursos) > 1) {
+    if(is_array($cursos) && count($cursos) > 1) {
       while(isset($cursos[$c][0])){
   ?>
       <a class="btn <?=($cursos[$c]['ID']==$id_curso)?'btn-warning':''?>" href="<?=$formSaraDataList."&curso=".$cursos[$c]['ID']?>" ><?=$cursos[$c]['NAME']?></a>

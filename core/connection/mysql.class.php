@@ -378,8 +378,12 @@ class mysql //implements Conector
 	 */
 	function __construct($registro)
 	{
-		$registro = @array_map('trim',$registro);		
-		
+		foreach ($registro as $claveConfig => $valorConfig) {
+			if (is_string($valorConfig)) {
+				$registro[$claveConfig] = trim($valorConfig);
+			}
+		}
+
 		$this->servidor = $registro["dbdns"];
 		$this->db = $registro["dbnombre"];
 		$this->usuario = $registro["dbusuario"];

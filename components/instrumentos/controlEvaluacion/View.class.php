@@ -206,7 +206,7 @@ class ViewcontrolEvaluacion{
 		$cursos    = $this->resource->execute($cadenaSql,"busqueda");
 
         // Toma el primero curso por defecto si no esta en el request
-        $id_curso  = isset($_REQUEST['curso'])?$_REQUEST['curso']:$cursos[0]['ID'];
+        $id_curso  = isset($_REQUEST['curso']) ? $_REQUEST['curso'] : (is_array($cursos) && isset($cursos[0]['ID']) ? $cursos[0]['ID'] : '');
 
 		//Validación calendario
 		/* $abierto = $this->calendario->getEvento($id_curso,"notas");
@@ -282,6 +282,9 @@ class ViewcontrolEvaluacion{
 
 	function orderArrayMultiKeyBy($array,$key){
 		$newArray=array();
+		if (!is_array($array)) {
+			return $newArray;
+		}
 		foreach($array as $name=>$value){
 			$newArray[$value[$key]][]=$array[$name];
 		}
