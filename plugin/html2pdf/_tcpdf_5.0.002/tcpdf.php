@@ -5226,6 +5226,7 @@ if (!class_exists('TCPDF', false)) {
 		 * @since 2.3.000 (2008-03-05)
 		 */
 		public function unichr($c) {
+			$c = (int) $c;
 			if (!$this->isunicode) {
 				return chr($c);
 			} elseif ($c <= 0x7F) {
@@ -7144,7 +7145,7 @@ if (!class_exists('TCPDF', false)) {
 				}
 			}
 			$this->set_mqr($mqr);
-			foreach ($this->fontkeys as $k) {
+			foreach ($this->fontkeys as $fontindex => $k) {
 				//Font objects
 				$this->setFontSubBuffer($k, 'n', $this->n + 1);
 				$font = $this->getFontBuffer($k);
@@ -7162,7 +7163,7 @@ if (!class_exists('TCPDF', false)) {
 					}
 					if (strtolower($name) == 'helvetica') {
 						// add default font for annotations
-						$this->annotation_fonts['helvetica'] = $k;
+						$this->annotation_fonts['helvetica'] = $fontindex;
 					}
 					$out .= ' >> endobj';
 					$this->_out($out);

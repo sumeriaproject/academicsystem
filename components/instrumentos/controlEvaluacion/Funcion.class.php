@@ -154,6 +154,10 @@ class FuncioncontrolEvaluacion
             $this->view->showNotas();
             $content = ob_get_contents();
         ob_end_clean();
+        $publico = $this->context->getVariable("host").$this->context->getVariable("site");
+        $local = rtrim($this->context->getVariable("raizDocumento"), "/")."/";
+        $content = str_replace("href='".$publico, "href='".$local, $content);
+        $content = str_replace('href="'.$publico, 'href="'.$local, $content);
         $html2pdf = new HTML2PDF('L','Legal','en',true, 'UTF-8', array(10, 10, 10, 10));
         $html2pdf->WriteHTML($content);
         $html2pdf->Output('notas.pdf');

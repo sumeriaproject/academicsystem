@@ -55,7 +55,8 @@ class FuncionbarraLogin
             $this->session->terminarSesion($_SESSION['aplicativo']);
             $valor['OPCION'] = "login";
             $_REQUEST        = array();
-            echo "<script>location.replace('http://www.ceruralrestrepo.com/')</script>";
+            $inicio = $this->context->getVariable("host").$this->context->getVariable("site");
+            echo "<script>location.replace(".json_encode($inicio).")</script>";
         }
         return false;
     }
