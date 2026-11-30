@@ -32,6 +32,7 @@
 	<link rel="stylesheet" href="<?=$rutaTema?>/css/style.css">
 	<!-- Color CSS -->
 	<link rel="stylesheet" href="<?=$rutaTema?>/css/themes.css">
+	<link rel="stylesheet" href="<?=$rutaTema?>/css/cerural-skin.css">
 
 	<!-- multi select -->
 	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/multiselect/multi-select.css">
@@ -118,10 +119,17 @@
 </head>
 
 <body>
+	<?php $inicio = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/"); ?>
 	<div id="navigation">
 		<div class="container-fluid">
-			<a href="#" id="brand">SISTEMA DE INFORMACIÓN ACADÉMICO</a>
-			<a href="#" class="toggle-nav" rel="tooltip" data-placement="bottom" title="">
+			<a href="<?=htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/" id="brand">
+				<img class="brand-logo" src="<?=htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/images/cerural.png" alt="Escudo del Centro Educativo Rural de Restrepo">
+				<span class="brand-text">
+					<strong>Centro Educativo Rural</strong>
+					<em>de Restrepo</em>
+				</span>
+			</a>
+			<a href="#" class="toggle-nav" rel="tooltip" data-placement="bottom" title="Menú">
                 <i class="material-icons md-36">menu</i>
             </a>
             <?php if ($rol == 3) {
@@ -156,7 +164,7 @@
 					<a href="#" class='dropdown-toggle' data-toggle="dropdown">Bienvenido(a) <?=$userName?></a>
 					<ul class="dropdown-menu pull-right">
 						<li>
-							<a href="<?=$linkEnd?>">Terminar Sesion</a>
+							<a href="<?=$linkEnd?>">Terminar sesión</a>
 						</li>
 					</ul>
 				</div>
@@ -170,7 +178,6 @@
             <?php } ?>
 		</div>
 		<div id="main">
-			<img class='banner-logo' src="<?=$rutaTema?>/img/header.png">
 			<div class="container-fluid">
 					<?php if(isset($mensaje) && $mensaje<>""){  ?>
 					<div class="alert alert-info">
@@ -184,6 +191,7 @@
 			</div>
 		</div>
 	</div>
+	<script src="<?=$rutaTema?>/js/cerural-tabletools.js"></script>
 
 	</body>
 

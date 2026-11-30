@@ -4,7 +4,7 @@ if(!isset($GLOBALS["autorizado"])) {
 	include("../index.php");
 	exit;
 }
-	
+
 	$component = $this->context->getVariable("component");
 
 	$dataLoginForm  = "action=".$component["nombre"];
@@ -13,30 +13,42 @@ if(!isset($GLOBALS["autorizado"])) {
 	$dataLoginForm .= "&bloqueGrupo=".$component["grupo"];
 	$dataLoginForm  = $this->context->fabricaConexiones->crypto->codificar($dataLoginForm);
 
+	$base = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/");
+	$logo = $base."/images/cerural.png";
+	$mensaje = isset($_REQUEST["mensaje"]) ? $_REQUEST["mensaje"] : "";
+
 ?>
-<center>
-	<div id="loginContainer">
-		<div id="loginBox2" style="display: block;">
+<div id="loginContainer">
+	<div class="login-panel">
+		<section class="login-brand">
+			<img class="login-logo" src="<?=htmlspecialchars($logo, ENT_QUOTES, "UTF-8")?>" alt="Escudo del Centro Educativo Rural de Restrepo">
+			<p class="login-kicker">Secretaría de Educación · Restrepo, Meta</p>
+			<h1>Centro Educativo Rural de Restrepo</h1>
+			<p class="login-lead">Escuela activa</p>
+		</section>
+		<section class="login-form-side" id="loginBox2">
 			<div id="containerLoginBox">
+				<p class="login-eyebrow">Sumeria</p>
+				<h2>Ingreso al sistema académico</h2>
+				<p class="login-help">Usa el usuario y la clave que te asignó la institución.</p>
+				<?php if($mensaje !== "") { ?>
+					<p class="login-error" role="alert"><?=htmlspecialchars($mensaje, ENT_QUOTES, "UTF-8")?></p>
+				<?php } ?>
 				<form name="loginForm" title="Formulario" method="post" enctype="multipart/form-data" id="loginForm">
 					<fieldset id="bodyForm">
-			
-					Usuario:<input type="text" tabindex="1" data-validate="validate(required, minlength(1))" maxlength="100" size="" id="atadusuario" name="atadusuario" class="cuadroTexto ">
-					<br/>
-					
-					Clave:<input type="password" tabindex="2" data-validate="validate(required)" maxlength="100" size="" value="" id="atadclave" name="atadclave" class="cuadroTexto ">
-				
-					</br>
-					<input type="submit" tabindex="3" class="buscar" name="botonAceptar" value="Aceptar">
-					<input type="hidden" value="<?=$dataLoginForm?>" id="formSaraData" name="formSaraData">
-					
+						<div class="login-field">
+							<label for="atadusuario">Usuario</label>
+							<input type="text" tabindex="1" data-validate="validate(required, minlength(1))" maxlength="100" id="atadusuario" name="atadusuario" class="cuadroTexto" autocomplete="username" autocapitalize="none" spellcheck="false">
+						</div>
+						<div class="login-field">
+							<label for="atadclave">Clave</label>
+							<input type="password" tabindex="2" data-validate="validate(required)" maxlength="100" id="atadclave" name="atadclave" class="cuadroTexto" autocomplete="current-password">
+						</div>
+						<button type="submit" tabindex="3" id="botonAceptar" name="botonAceptar" value="Aceptar">Ingresar</button>
+						<input type="hidden" value="<?=htmlspecialchars($dataLoginForm, ENT_QUOTES, "UTF-8")?>" id="formSaraData" name="formSaraData">
 					</fieldset>
 				</form>
 			</div>
-		</div>
+		</section>
 	</div>
-</center>
-
-
-
-
+</div>

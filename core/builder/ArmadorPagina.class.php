@@ -56,6 +56,7 @@ class ArmadorPagina
         $htmlPagina .= "<meta http-equiv='Content-Type' content='text/html; charset=utf-8' >\n";
         $htmlPagina .= "<link rel='shortcut icon' href='" . $this->host . $this->sitio . "/" . "favicon.ico' >\n";
         echo $htmlPagina;*/
+        echo "<meta name='viewport' content='width=device-width, initial-scale=1'>\n";
         echo "<link rel='shortcut icon' href='" . $this->host . $this->sitio . "/" . "favicon.ico' >\n";
         foreach ($this->bloques as $unBloque) {
             $this->incluirEstilosBloque($unBloque);
