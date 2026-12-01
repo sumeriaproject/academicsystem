@@ -131,7 +131,8 @@ class ViewcierreFinal{
           $courses[$idsede][$idcourse]["ESTUDIANTES_ALDIA"]      = array();
           $courses[$idsede][$idcourse]["ESTUDIANTES_PENDIENTES"] = array();
 
-          $numeroDeCompetencias = count($competencias[$value["GRADO_ID"]]);
+          $gradoId = $value["GRADO_ID"];
+          $numeroDeCompetencias = (isset($competencias[$gradoId]) && is_array($competencias[$gradoId])) ? count($competencias[$gradoId]) : 0;
 
           $estudiantesPendientes = 0;
           $estudiantesAlDia      = 0;

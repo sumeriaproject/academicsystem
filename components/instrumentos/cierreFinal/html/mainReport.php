@@ -25,7 +25,7 @@
 
             <tr>
               <td><?php echo $course["CURSO_NOMBRE"]; ?></td>
-              <td><?php echo count($competencias[$course["GRADO_ID"]]) ?></td>
+              <td><?php echo (isset($competencias[$course["GRADO_ID"]]) && is_array($competencias[$course["GRADO_ID"]])) ? count($competencias[$course["GRADO_ID"]]) : 0 ?></td>
               <td><?php echo $a = isset($estudiantes[$idcourse])?count($estudiantes[$idcourse]):0; ?></td>
               <td><?php echo $b = count($course["ESTUDIANTES_ALDIA"]); ?></td>
               <td><?php echo $c = count($course["ESTUDIANTES_PENDIENTES"]); ?></td></td>
