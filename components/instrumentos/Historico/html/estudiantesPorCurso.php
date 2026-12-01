@@ -4,7 +4,7 @@
       SEDE
       <select name="sede" onchange="this.form.submit()" >
         <?php foreach($sedes as $key=>$value): ?>
-          <option <?=($key==$id_sede)?"selected":""?> value="<?php echo $key; ?>" >
+          <option <?php echo ($key==$id_sede)?"selected":""?> value="<?php echo $key; ?>" >
             <?php echo $value['NOMBRE']; ?>
           </option>
         <?php endforeach; ?>
@@ -12,7 +12,7 @@
       GRADO
       <select name="grado" onchange="this.form.submit()" >
         <?php foreach($grados as $key=>$value): ?>
-          <option  <?=($key==$id_grado)?"selected":""?> value="<?php echo $key; ?>" >
+          <option  <?php echo ($key==$id_grado)?"selected":""?> value="<?php echo $key; ?>" >
             <?php echo $value['NOMBRE']; ?>
           </option>
         <?php endforeach; ?>
@@ -20,7 +20,7 @@
       AÑO
       <select name="anio" onchange="this.form.submit()" >
         <?php for($a=2015; $a<=2022; $a++): ?>
-          <option  <?=($a==$anio)?"selected":""?> value="<?php echo $a; ?>" >
+          <option  <?php echo ($a==$anio)?"selected":""?> value="<?php echo $a; ?>" >
             <?php echo $a; ?>
           </option>
         <?php endfor; ?>
@@ -56,7 +56,7 @@
       <td class='hidden-480'  style="width: 200px;">
         <b>Control de notas</b>
         <br/>
-        <a target="_blank" style="cursor: default;"href='<?=$formSaraDataPrintControl?>' >
+        <a target="_blank" style="cursor: default;"href='<?php echo $formSaraDataPrintControl?>' >
           <img width="20px" src="/theme/admin/img/Test-paper-128.png" >
           Imprimir Resumen
         </a>
@@ -86,36 +86,36 @@
       </td>
       <td class='hidden-480'  style="width: 200px;">
         <span class="h-icons">
-          <a style="color:#DDD; pointer-events: none; cursor: default;"href='<?=$formSaraDataBoletin?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a style="color:#DDD; pointer-events: none; cursor: default;"href='<?php echo $formSaraDataBoletin?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Ver
           <a/>
         </span>
         <span class="h-icons">
-          <a style="color:#DDD; pointer-events: none; cursor: default;" href='<?=$formSaraDataPrint?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a style="color:#DDD; pointer-events: none; cursor: default;" href='<?php echo $formSaraDataPrint?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Imprimir
           <a/>
         </span>
       </td>
       <td class='hidden-480'  style="width: 200px;">
         <span class="h-icons">
-          <a href='<?=$formSaraDataBoletin?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a href='<?php echo $formSaraDataBoletin?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Ver
           <a/>
         </span>
         <span class="h-icons">
-          <a style="color:#DDD; pointer-events: none; cursor: default;"href='<?=$formSaraDataPrint?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a style="color:#DDD; pointer-events: none; cursor: default;"href='<?php echo $formSaraDataPrint?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Imprimir
           <a/>
         </span>
       </td>
       <td class='hidden-480'  style="width: 200px;">
         <span class="h-icons">
-          <a style="color:#DDD; pointer-events: none; cursor: default;" href='<?=$formSaraDataBoletinFinal?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a style="color:#DDD; pointer-events: none; cursor: default;" href='<?php echo $formSaraDataBoletinFinal?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Ver
           <a/>
         </span>
         <span class="h-icons">
-          <a target="_blank" style="cursor: default;"href='<?=$formSaraDataBoletinFinal?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+          <a target="_blank" style="cursor: default;"href='<?php echo $formSaraDataBoletinFinal?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
             <img width="20px" src="/theme/admin/img/Test-paper-128.png" >Imprimir
           <a/>
         </span>

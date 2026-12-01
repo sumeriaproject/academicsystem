@@ -21,7 +21,7 @@ if(!isset($GLOBALS["autorizado"])) {
 <div id="loginContainer">
 	<div class="login-panel">
 		<section class="login-brand">
-			<img class="login-logo" src="<?=htmlspecialchars($logo, ENT_QUOTES, "UTF-8")?>" alt="Escudo del Centro Educativo Rural de Restrepo">
+			<img class="login-logo" src="<?php echo htmlspecialchars($logo, ENT_QUOTES, "UTF-8")?>" alt="Escudo del Centro Educativo Rural de Restrepo">
 			<p class="login-kicker">Secretaría de Educación · Restrepo, Meta</p>
 			<h1>Centro Educativo Rural de Restrepo</h1>
 			<p class="login-lead">Escuela activa</p>
@@ -32,7 +32,7 @@ if(!isset($GLOBALS["autorizado"])) {
 				<h2>Ingreso al sistema académico</h2>
 				<p class="login-help">Usa el usuario y la clave que te asignó la institución.</p>
 				<?php if($mensaje !== "") { ?>
-					<p class="login-error" role="alert"><?=htmlspecialchars($mensaje, ENT_QUOTES, "UTF-8")?></p>
+					<p class="login-error" role="alert"><?php echo htmlspecialchars($mensaje, ENT_QUOTES, "UTF-8")?></p>
 				<?php } ?>
 				<form name="loginForm" title="Formulario" method="post" enctype="multipart/form-data" id="loginForm">
 					<fieldset id="bodyForm">
@@ -45,7 +45,7 @@ if(!isset($GLOBALS["autorizado"])) {
 							<input type="password" tabindex="2" data-validate="validate(required)" maxlength="100" id="atadclave" name="atadclave" class="cuadroTexto" autocomplete="current-password">
 						</div>
 						<button type="submit" tabindex="3" id="botonAceptar" name="botonAceptar" value="Aceptar">Ingresar</button>
-						<input type="hidden" value="<?=htmlspecialchars($dataLoginForm, ENT_QUOTES, "UTF-8")?>" id="formSaraData" name="formSaraData">
+						<input type="hidden" value="<?php echo htmlspecialchars($dataLoginForm, ENT_QUOTES, "UTF-8")?>" id="formSaraData" name="formSaraData">
 					</fieldset>
 				</form>
 			</div>

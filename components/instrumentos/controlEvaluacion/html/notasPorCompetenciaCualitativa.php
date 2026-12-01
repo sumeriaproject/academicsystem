@@ -1,6 +1,6 @@
-<div class="<?=isset($_REQUEST['print'])?'print':''?>" >
+<div class="<?php echo isset($_REQUEST['print'])?'print':''?>" >
 	<?php if(!isset($_REQUEST['print'])) { ?>
-		<a href="<?=$formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
+		<a href="<?php echo $formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
 			<i class="icon-white icon-arrow-left"></i>
 			Regresar
 		</a>
@@ -44,7 +44,7 @@
 
 					<?php if(!isset($_REQUEST['print'])) { ?>
 
-						<select class="<?=$estudiantesPorCurso[$e]['ID']; ?>"  onchange="actualizarNotaCualitativa('<?=$formSaraDataNota; ?>',$(this))" >
+						<select class="<?php echo $estudiantesPorCurso[$e]['ID']; ?>"  onchange="actualizarNotaCualitativa('<?php echo $formSaraDataNota; ?>',$(this))" >
 								<option value="" ></option>
 						<?php
 							foreach($cualitativasPorCompetencia as $value):
@@ -55,7 +55,7 @@
 									$selected = '';
 								}
 						?>
-								<option <?=$selected?> value="<?php echo $value['ID'] ?>" ><?php echo $value['ABREVIACION'] ?></option>
+								<option <?php echo $selected?> value="<?php echo $value['ID'] ?>" ><?php echo $value['ABREVIACION'] ?></option>
 						<?php
 							endforeach;
 						?>

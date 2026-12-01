@@ -8,7 +8,7 @@
 								</div>
 								<div class="box-content nopadding">
 									<form action="index.php" id='deleteForm'>
-										<input type='hidden' method="POST" name='formSaraData' value="<?=$formSaraDeleteAction?>">
+										<input type='hidden' method="POST" name='formSaraData' value="<?php echo $formSaraDeleteAction?>">
 									</form>
 
 									<form action="index.php" method="POST" class='form-horizontal form-bordered form-validate'>
@@ -20,7 +20,7 @@
 													<select onchange="changeGrado($(this).val())"  style="width:90%"  name="grado">
 														<?php  $s=0;
 															while(isset($grados[$s][0])): ?>
-																<option <?=($competencia['GRADO']==$grados[$s]['ID'])?"selected":""?> value="<?=$grados[$s]['ID']?>" ><?=$grados[$s]['NOMBRENUMERO']?></option>
+																<option <?php echo ($competencia['GRADO']==$grados[$s]['ID'])?"selected":""?> value="<?php echo $grados[$s]['ID']?>" ><?php echo $grados[$s]['NOMBRENUMERO']?></option>
 														<?php  $s++;
 															endwhile; ?>
 													</select>
@@ -31,7 +31,7 @@
 											<label for="textfield" class="control-label"># Identificador</label>
 											<div class="controls">
 												<div>
-													<input type="number" name="identificador" value="<?=$competencia['IDENTIFICADOR']?>" required >
+													<input type="number" name="identificador" value="<?php echo $competencia['IDENTIFICADOR']?>" required >
 												</div>
 											</div>
 										</div>
@@ -42,7 +42,7 @@
 													<select style="width:90%"  name="area">
 														<?php  $s=0;
 															while(isset($areas[$s][0])): ?>
-																<option <?=($competencia['ID_AREA']==$areas[$s]['ID'])?"selected":""?> value="<?=$areas[$s]['ID']?>" ><?=$areas[$s]['AREA']?></option>
+																<option <?php echo ($competencia['ID_AREA']==$areas[$s]['ID'])?"selected":""?> value="<?php echo $areas[$s]['ID']?>" ><?php echo $areas[$s]['AREA']?></option>
 														<?php  $s++;
 															endwhile; ?>
 													</select>
@@ -53,10 +53,10 @@
 											<label for="textfield" class="control-label">Periodo</label>
 											<div class="controls">
 												<div>
-													<input type="radio" <?=($competencia['PERIODO']=='1')?"checked":""?> name="periodo" value="1"> 1
-													<input type="radio" <?=($competencia['PERIODO']=='2')?"checked":""?> name="periodo" value="2"> 2
-													<input type="radio" <?=($competencia['PERIODO']=='3')?"checked":""?> name="periodo" value="3"> 3
-													<input type="radio" <?=($competencia['PERIODO']=='4')?"checked":""?> name="periodo" value="4"> 4
+													<input type="radio" <?php echo ($competencia['PERIODO']=='1')?"checked":""?> name="periodo" value="1"> 1
+													<input type="radio" <?php echo ($competencia['PERIODO']=='2')?"checked":""?> name="periodo" value="2"> 2
+													<input type="radio" <?php echo ($competencia['PERIODO']=='3')?"checked":""?> name="periodo" value="3"> 3
+													<input type="radio" <?php echo ($competencia['PERIODO']=='4')?"checked":""?> name="periodo" value="4"> 4
 												</div>
 											</div>
 										</div>
@@ -65,7 +65,7 @@
 											<label for="textfield" class="control-label">Competencia</label>
 											<div class="controls">
 												<div >
-													<textarea name="competencia" style="width:90%"  value="" type="text" required ><?=$competencia['COMPETENCIA']?></textarea>
+													<textarea name="competencia" style="width:90%"  value="" type="text" required ><?php echo $competencia['COMPETENCIA']?></textarea>
 												</div>
 												<span class="help-block">
 
@@ -78,7 +78,7 @@
 												<label for="textfield" class="control-label">Desempeño Básico</label>
 												<div class="controls">
 													<div >
-														<textarea style="width:90%" name="dbasico"  value="" type="text" ><?=$competencia['BASICO']?></textarea>
+														<textarea style="width:90%" name="dbasico"  value="" type="text" ><?php echo $competencia['BASICO']?></textarea>
 													</div>
 													<span class="help-block">
 
@@ -89,7 +89,7 @@
 												<label for="textfield" class="control-label">Desempeño Alto</label>
 												<div class="controls">
 													<div >
-														<textarea style="width:90%" name="dalto"  value="" type="text" ><?=$competencia['ALTO']?></textarea>
+														<textarea style="width:90%" name="dalto"  value="" type="text" ><?php echo $competencia['ALTO']?></textarea>
 													</div>
 													<span class="help-block">
 
@@ -100,7 +100,7 @@
 												<label for="textfield" class="control-label">Desempeño Superior</label>
 												<div class="controls">
 													<div >
-														<textarea style="width:90%" name="dsuperior"  value="" type="text" ><?=$competencia['SUPERIOR']?></textarea>
+														<textarea style="width:90%" name="dsuperior"  value="" type="text" ><?php echo $competencia['SUPERIOR']?></textarea>
 													</div>
 													<span class="help-block">
 
@@ -114,8 +114,8 @@
 											<div class="controls">
 												<div >
 													<select style="width:40%" name="estado">
-														<option <?=($competencia['ESTADO']==1)?"selected":""?> value="1" >Activo</option>
-														<option <?=($competencia['ESTADO']==0)?"selected":""?> value="0" >Inactivo</option>
+														<option <?php echo ($competencia['ESTADO']==1)?"selected":""?> value="1" >Activo</option>
+														<option <?php echo ($competencia['ESTADO']==0)?"selected":""?> value="0" >Inactivo</option>
 													</select>
 												</div>
 											</div>
@@ -126,7 +126,7 @@
 												<i class="icon-white icon-ok"></i>
 												Guardar
 											</button>
-											<a href="<?=$formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
+											<a href="<?php echo $formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
 												<i class="icon-white icon-arrow-left"></i>
 												Regresar
 											</a>
@@ -137,7 +137,7 @@
 											</button-->
 										</div>
 
-										<input type='hidden' name='formSaraData' value="<?=$formSaraDataAction?>">
+										<input type='hidden' name='formSaraData' value="<?php echo $formSaraDataAction?>">
 
 									</form>
 

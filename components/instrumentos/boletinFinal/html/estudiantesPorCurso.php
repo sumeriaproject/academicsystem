@@ -4,7 +4,7 @@
 			SEDE
 			<select name="sede" onchange="this.form.submit()" >
 				<?php foreach($sedes as $key=>$value): ?>
-					<option <?=( $key == $id_sede)?"selected":""?> value="<?php echo $key; ?>" >
+					<option <?php echo ( $key == $id_sede)?"selected":""?> value="<?php echo $key; ?>" >
 						<?php echo $value['NOMBRE']; ?>
 					</option>
 				<?php endforeach; ?>
@@ -12,7 +12,7 @@
 			GRADO
 			<select name="grado" onchange="this.form.submit()" >
 				<?php foreach($grados as $key=>$value): ?>
-					<option  <?=( $key == $id_grado )?"selected":""?> value="<?php echo $key; ?>" >
+					<option  <?php echo ( $key == $id_grado )?"selected":""?> value="<?php echo $key; ?>" >
 						<?php echo $value['NOMBRE']; ?>
 					</option>
 				<?php endforeach; ?>
@@ -26,7 +26,7 @@
       if(count($cursos) > 1) {
         while(isset($cursos[$c][0])){
     ?>
-        <a class="btn <?=($cursos[$c]['ID']==$id_curso)?'btn-warning':''?>" href="<?=$formSaraDataList."&curso=".$cursos[$c]['ID']?>" ><?=$cursos[$c]['NAME']?></a>
+        <a class="btn <?php echo ($cursos[$c]['ID']==$id_curso)?'btn-warning':''?>" href="<?php echo $formSaraDataList."&curso=".$cursos[$c]['ID']?>" ><?php echo $cursos[$c]['NAME']?></a>
     <?php
         $c++;
         }
@@ -42,7 +42,7 @@
              <?php if( $id_grado == 1 ) {
                         for($p = 1; $p <= 4; $p++) {
              ?>               <td class='hidden-480'  style="width: 100px; text-align:center">
-                                 Periodo <?=$p?>
+                                 Periodo <?php echo $p?>
                               </td>
             <?php
                         }
@@ -73,12 +73,12 @@
                         for($p = 1; $p <= 4; $p++) {
              ?>               <td class='hidden-480'  style="width: 100px; text-align:center">
                                  <!--span class="h-icons">
-                                   <a href='<?=$formSaraDataBoletin?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>>&periodo=<?=$p?>' >
+                                   <a href='<?php echo $formSaraDataBoletin?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>>&periodo=<?php echo $p?>' >
                                      <i class="material-icons md-36">remove_red_eye</i>
                                    <a/>
                                </span-->
                                  <span class="h-icons">
-                                   <a target="_blank" href='<?=$formSaraDataPrint?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>&periodo=<?=$p?>' >
+                                   <a target="_blank" href='<?php echo $formSaraDataPrint?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>&periodo=<?php echo $p?>' >
                                      <i class="material-icons md-36">local_printshop</i>
                                    <a/>
                                  </span>
@@ -89,12 +89,12 @@
             ?>
                 <td class='hidden-480' style="width: 100px; text-align:center">
                     <span class="h-icons">
-                      <a href='<?=$formSaraDataBoletin?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+                      <a href='<?php echo $formSaraDataBoletin?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
                         <i class="material-icons md-36">remove_red_eye</i>
                       <a/>
                     </span>
                     <span class="h-icons">
-                      <a target="_blank" href='<?=$formSaraDataPrint?>&estudiante=<?=$estudiantesPorCurso[$e]['ID']?>' >
+                      <a target="_blank" href='<?php echo $formSaraDataPrint?>&estudiante=<?php echo $estudiantesPorCurso[$e]['ID']?>' >
                         <i class="material-icons md-36">local_printshop</i>
                       <a/>
                     </span>

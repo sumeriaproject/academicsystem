@@ -9,7 +9,7 @@
 		<div class="row-fluid">
 						<div class="span12">
 							<div class="box box-bordered">
-               				 	<a href="<?=$formSaraDataEdit."&enroll=true"?>" class="btn btn-primary" >
+               				 	<a href="<?php echo $formSaraDataEdit."&enroll=true"?>" class="btn btn-primary" >
                 					<i class="icon-pencil"></i>
                 					FORMATO DE MATRICULA
                 				</a> 
@@ -28,11 +28,11 @@
 											<div class="controls">
 												<div class="input-prepend">
 													<select name="estado">
-														<option <?=($userDataByID['ESTADO']==1)?"selected":""?> value="1" >ACTIVO</option>
-														<option <?=($userDataByID['ESTADO']==2)?"selected":""?> value="2" >RETIRADO</option>
-														<option <?=($userDataByID['ESTADO']==3)?"selected":""?> value="3" >DESERTOR</option>
-														<option <?=($userDataByID['ESTADO']==4)?"selected":""?> value="4" >TRASLADADO</option>
-														<option <?=($userDataByID['ESTADO']==5)?"selected":""?> value="5" >MATRICULADO</option>
+														<option <?php echo ($userDataByID['ESTADO']==1)?"selected":""?> value="1" >ACTIVO</option>
+														<option <?php echo ($userDataByID['ESTADO']==2)?"selected":""?> value="2" >RETIRADO</option>
+														<option <?php echo ($userDataByID['ESTADO']==3)?"selected":""?> value="3" >DESERTOR</option>
+														<option <?php echo ($userDataByID['ESTADO']==4)?"selected":""?> value="4" >TRASLADADO</option>
+														<option <?php echo ($userDataByID['ESTADO']==5)?"selected":""?> value="5" >MATRICULADO</option>
 													</select>
 												</div>
 											</div>
@@ -42,7 +42,7 @@
 											<label for="textfield" class="control-label">Identificacion</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="identificacion" type="text" value="<?=$userDataByID['IDENT']?>">
+													<input name="identificacion" type="text" value="<?php echo $userDataByID['IDENT']?>">
 												</div>
 												<span class="help-block">
 
@@ -54,7 +54,7 @@
 											<label for="textfield" class="control-label">Nombre</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="nombre" type="text" value="<?=$userDataByID['NOMBRE']?>" >
+													<input name="nombre" type="text" value="<?php echo $userDataByID['NOMBRE']?>" >
 												</div>
 												<span class="help-block">
 
@@ -66,7 +66,7 @@
 											<label for="textfield" class="control-label">Nombre 2</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="nombre2" type="text" value="<?=$userDataByID['NOMBRE2']?>">
+													<input name="nombre2" type="text" value="<?php echo $userDataByID['NOMBRE2']?>">
 												</div>
 												<span class="help-block">
 
@@ -77,7 +77,7 @@
 											<label for="textfield" class="control-label">Apellido</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="apellido"  value="<?=$userDataByID['APELLIDO']?>" type="text" >
+													<input name="apellido"  value="<?php echo $userDataByID['APELLIDO']?>" type="text" >
 												</div>
 												<span class="help-block">
 
@@ -88,7 +88,7 @@
 											<label for="textfield" class="control-label">Apellido 2</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="apellido2"  value="<?=$userDataByID['APELLIDO2']?>" type="text" >
+													<input name="apellido2"  value="<?php echo $userDataByID['APELLIDO2']?>" type="text" >
 												</div>
 												<span class="help-block">
 
@@ -100,7 +100,7 @@
 											<div class="controls">
 												<div class="input-prepend">
 													<span class="add-on">@</span>
-													<input name="email"  value="<?=$userDataByID['CORREO']?>" type="text" placeholder="Correo">
+													<input name="email"  value="<?php echo $userDataByID['CORREO']?>" type="text" placeholder="Correo">
 												</div>
 											</div>
 										</div>
@@ -109,8 +109,8 @@
 											<label for="textfield" class="control-label">Usuario</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="userid" type="hidden" value="<?=$userDataByID['ID']?>" />
-													<input type="text" value="<?=$userDataByID['ID']?>" disabled="true" >
+													<input name="userid" type="hidden" value="<?php echo $userDataByID['ID']?>" />
+													<input type="text" value="<?php echo $userDataByID['ID']?>" disabled="true" >
 												</div>
 											</div>
 										</div>
@@ -138,7 +138,7 @@
 											<label for="textfield" class="control-label">NUI</label>
 											<div class="controls">
 												<div class="input-prepend">
-													<input name="nui" value="<?=$userDataByID['NUI']?>" type="text">
+													<input name="nui" value="<?php echo $userDataByID['NUI']?>" type="text">
 												</div>
 												<span class="help-block" for="numberfield">NUI SIMAT</span>
 											</div>
@@ -168,8 +168,8 @@
 														?>
 
 															<div class="check-line" style="width: 200px !important;display: block; float: left;">
-																<input type="radio" name="course" value="<?=$data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" <?=$checked?> >
-																<label class='inline' for="c5"><?=$data['NAMECOURSE']?></label>
+																<input type="radio" name="course" value="<?php echo $data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" <?php echo $checked?> >
+																<label class='inline' for="c5"><?php echo $data['NAMECOURSE']?></label>
 															</div>
 														<?php endforeach; ?>
 
@@ -187,7 +187,7 @@
 											<button type="button" class="btn">Cancel</button>
 										</div>
 
-										<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+										<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 									</form>
 								</div>

@@ -9,7 +9,7 @@
                     <table class="table table-nomargin table-bordered">
                         <thead>
                             <tr class='thefilter'>
-                                <th>AREA: <?=$areas[$a]['AREA']?></th>
+                                <th>AREA: <?php echo $areas[$a]['AREA']?></th>
                                 <th class='small-columns' >(D)</th>
                                 <th class='small-columns' >(V)</th>
                             </tr>

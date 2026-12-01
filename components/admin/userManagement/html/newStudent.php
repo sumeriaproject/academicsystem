@@ -99,7 +99,7 @@
 								foreach($courseList as $key=>$value):
 
 								?>	<br/>
-									<?=$key?>
+									<?php echo $key?>
 									<hr/>
 									<br/>
 
@@ -107,8 +107,8 @@
 										foreach($value as $name=>$data):
 									?>
 										<div class="check-line" style="width: 200px !important;display: block; float: left;">
-											<input type="checkbox" name="course[]" value="<?=$data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" >
-											<label class='inline' for="c5"><?=$data['NAMECOURSE']?></label>
+											<input type="checkbox" name="course[]" value="<?php echo $data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" >
+											<label class='inline' for="c5"><?php echo $data['NAMECOURSE']?></label>
 										</div>
 									<?php endforeach; ?>
 									<div style="clear:both" ></div>
@@ -124,7 +124,7 @@
 							<button type="button" class="btn">Cancel</button>
 						</div>
 
-						<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+						<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 					</form>
 				</div>

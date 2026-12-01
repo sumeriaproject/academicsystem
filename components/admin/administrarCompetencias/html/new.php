@@ -16,7 +16,7 @@
 													<select onchange="changeGrado($(this).val())" style="width:90%"  name="grado">
 														<?php  $s=0;
 															while(isset($grados[$s][0])):?> 
-																<option value="<?=$grados[$s]['ID']?>" ><?=$grados[$s]['NOMBRENUMERO']?></option>
+																<option value="<?php echo $grados[$s]['ID']?>" ><?php echo $grados[$s]['NOMBRENUMERO']?></option>
 														<?php  $s++;
 															endwhile; ?>	
 													</select>
@@ -38,7 +38,7 @@
 													<select style="width:90%"  name="area">
 														<?php  $s=0;
 															while(isset($areas[$s][0])):?> 
-																<option value="<?=$areas[$s]['ID']?>" ><?=$areas[$s]['AREA']?></option>
+																<option value="<?php echo $areas[$s]['ID']?>" ><?php echo $areas[$s]['AREA']?></option>
 														<?php  $s++;
 															endwhile; ?>	
 													</select> 
@@ -110,12 +110,12 @@
 												<i class="icon-white icon-ok"></i>
 												Crear
 											</button>
-											<a href="<?=$formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
+											<a href="<?php echo $formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
 												<i class="icon-white icon-arrow-left"></i>
 												Cancelar
 											</a>
 										</div>
-										<input type='hidden' name='formSaraData' value="<?=$formSaraDataAction?>">
+										<input type='hidden' name='formSaraData' value="<?php echo $formSaraDataAction?>">
 
 									</form>
 								</div>

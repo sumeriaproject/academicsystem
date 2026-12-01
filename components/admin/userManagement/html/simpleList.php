@@ -30,11 +30,11 @@ foreach($curso as $key => $value):
                 foreach($userAllList[$value["SEDE_ID"]][$value["CURSO_ID"]] as $datos):
 							?>	
                   <tr>
-                    <td><?=$datos['USUARIO']?></td>
-                    <td><?=$datos['IDENT']?></td>
-                    <td><?=$datos['APELLIDO']?> <?=$datos['APELLIDO2']?> <?=$datos['NOMBRE']?> <?=$datos['NOMBRE2']?> </td>
+                    <td><?php echo $datos['USUARIO']?></td>
+                    <td><?php echo $datos['IDENT']?></td>
+                    <td><?php echo $datos['APELLIDO']?> <?php echo $datos['APELLIDO2']?> <?php echo $datos['NOMBRE']?> <?php echo $datos['NOMBRE2']?> </td>
                     <td class='hidden-480'>
-                      <a style="cursor:pointer" href="<?=$formSaraDataEdit."&optionValue=".$datos['USUARIO']?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
+                      <a style="cursor:pointer" href="<?php echo $formSaraDataEdit."&optionValue=".$datos['USUARIO']?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
                     </td>
                   </tr>
 							<?php

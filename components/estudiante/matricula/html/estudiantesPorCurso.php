@@ -3,7 +3,7 @@
 			SEDE
 			<select name="sede" onchange="this.form.submit()" >
 				<?php foreach($sedes as $key=>$value): ?>
-					<option <?=($key==$id_sede)?"selected":""?> value="<?php echo $key; ?>" >
+					<option <?php echo ($key==$id_sede)?"selected":""?> value="<?php echo $key; ?>" >
 						<?php echo $value['NOMBRE']; ?>
 					</option>
 				<?php endforeach; ?>
@@ -11,7 +11,7 @@
       GRADO
       <select name="grado" onchange="this.form.submit()" >
         <?php foreach($grados as $key=>$value): ?>
-          <option  <?=($key==$id_grado)?"selected":""?> value="<?php echo $key; ?>" >
+          <option  <?php echo ($key==$id_grado)?"selected":""?> value="<?php echo $key; ?>" >
             <?php echo $value['NOMBRE']; ?>
           </option>
         <?php endforeach; ?>
@@ -19,7 +19,7 @@
 			PERIODO
 			<select name="periodo" onchange="this.form.submit()" >
 				<?php for($a=1; $a<=4; $a++): ?>
-					<option  <?=($a==$id_periodo)?"selected":""?> value="<?php echo $a; ?>" >
+					<option  <?php echo ($a==$id_periodo)?"selected":""?> value="<?php echo $a; ?>" >
 						<?php echo $a; ?>
 					</option>
 				<?php endfor; ?>
@@ -78,10 +78,10 @@
 				<?php echo $estudiantesPorCurso[$e]['NOMBRE2']; ?>
 			</td>
       <td class='hidden-480'  style="width: 100px;">
-        <input  value="<?=$compEstudiante[$est][$notper]?>" type="text" onchange="actualizarNota('<?=$formSaraDataNota; ?>',$(this))" class="<?=$estudiantesPorCurso[$e]['ID']; ?>"  type="text" style="text-align:center; width:30px; height:30px; padding:0px; margin:0px" />
+        <input  value="<?php echo $compEstudiante[$est][$notper]?>" type="text" onchange="actualizarNota('<?php echo $formSaraDataNota; ?>',$(this))" class="<?php echo $estudiantesPorCurso[$e]['ID']; ?>"  type="text" style="text-align:center; width:30px; height:30px; padding:0px; margin:0px" />
       </td>
       <td class='hidden-480'  style="width: 500px;">
-        <textarea onchange="actualizarObservacion('<?=$formSaraDataNota; ?>',$(this))" class="<?=$estudiantesPorCurso[$e]['ID']; ?>"  style="width:100%;" ><?=trim($compEstudiante[$est][$obsper])?></textarea>
+        <textarea onchange="actualizarObservacion('<?php echo $formSaraDataNota; ?>',$(this))" class="<?php echo $estudiantesPorCurso[$e]['ID']; ?>"  style="width:100%;" ><?php echo trim($compEstudiante[$est][$obsper])?></textarea>
       </td>
 		<tr>
 	 <?php

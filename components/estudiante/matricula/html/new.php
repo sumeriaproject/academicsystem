@@ -74,20 +74,20 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">DEPARTAMENTO</label>
 													<select name="dept_exp_doc">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">MUNICIPIO</label>
 													<select name="munc_exp_doc">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -156,20 +156,20 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">DEPARTAMENTO</label>
 													<select name="dept_nacimiento">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">MUNICIPIO</label>
 													<select name="munc_nacimiento">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -213,20 +213,20 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">DEPARTAMENTO</label>
 													<select name="dept_residencia">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">MUNICIPIO</label>
 													<select name="munc_residencia">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -286,10 +286,10 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">GRADO</label>
 													<select name="grado_ingresa">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -308,20 +308,20 @@
                         <div class="input-prepend">
                           <label class='inline' for="c5">SEDE</label>
 													<select name="sede_ingresa">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">DOCENTE</label>
 													<select name="docente_ingresa">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -403,20 +403,20 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">DEPARTAMENTO</label>
 													<select name="dept_expulsion">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">MUNICIPIO</label>
 													<select name="munc_expulsion">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -541,20 +541,20 @@
 												<div class="input-prepend">
                           <label class='inline' for="c5">DEPARTAMENTO</label>
 													<select name="acud_dept_exp_doc">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
                         <div class="input-prepend">
                           <label class='inline' for="c5">MUNICIPIO</label>
 													<select name="acud_munc_exp_doc">
-														<?  $s=0;
+														<?php   $s=0;
 															while(isset($sedeList[$s][0])){?>
-																<option value="<?=$sedeList[$s]['ID']?>" ><?=$sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
-														<?  $s++;
+																<option value="<?php echo $sedeList[$s]['ID']?>" ><?php echo $sedeList[$s]['ID']."-".$sedeList[$s]['NOMBRE']?></option>
+														<?php   $s++;
 															} ?>
 													</select>
 												</div>
@@ -670,7 +670,7 @@
 											<button type="button" class="btn">Cancel</button>
 										</div-->
 
-										<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+										<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 									</form>
 								</div>

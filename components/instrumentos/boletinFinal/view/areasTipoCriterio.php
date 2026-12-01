@@ -5,7 +5,7 @@
 <v-card
  class="ma-4"
 >
-  <v-card-title class="amber accent-1" >AREA: <?=$areas[$a]['AREA']?></v-card-title>
+  <v-card-title class="amber accent-1" >AREA: <?php echo $areas[$a]['AREA']?></v-card-title>
   <v-simple-table>
     <template v-slot:default>
       <thead>

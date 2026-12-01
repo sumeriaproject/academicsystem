@@ -43,14 +43,14 @@
 
 							?>	
 							<tr>
-								<td><?=$companyList[$i]['NOMBRE']?></td>
-								<td><?=$companyList[$i]['DESCRIPCION']?></td>
-								<td><?=$companyList[$i]['CONTACTO']?></td>																			
-								<td><?=$companyList[$i]['EMAIL']?></td>	
+								<td><?php echo $companyList[$i]['NOMBRE']?></td>
+								<td><?php echo $companyList[$i]['DESCRIPCION']?></td>
+								<td><?php echo $companyList[$i]['CONTACTO']?></td>																			
+								<td><?php echo $companyList[$i]['EMAIL']?></td>	
 								<td class='hidden-480'>
-									<!--a style="cursor:pointer" onclick="showForm('<?=$link['view']?>')" class="btn" rel="tooltip" title="View"><i class="icon-search"></i></a-->
-									<a style="cursor:pointer" href="<?=$link['edit']?>" class="btn" rel="tooltip" title="Edit"><i class="icon-edit"></i></a>
-									<a style="cursor:pointer" onclick="if (confirm('Esta seguro de eliminar este establecimiento? Esta operacion no se puede deshacer')){ DeleteCompany('<?=$link['delete']?>','<?=$link['postDelete']?>') }"  class="btn" rel="tooltip" title="Delete"><i class="icon-remove"></i></a>
+									<!--a style="cursor:pointer" onclick="showForm('<?php echo $link['view']?>')" class="btn" rel="tooltip" title="View"><i class="icon-search"></i></a-->
+									<a style="cursor:pointer" href="<?php echo $link['edit']?>" class="btn" rel="tooltip" title="Edit"><i class="icon-edit"></i></a>
+									<a style="cursor:pointer" onclick="if (confirm('Esta seguro de eliminar este establecimiento? Esta operacion no se puede deshacer')){ DeleteCompany('<?php echo $link['delete']?>','<?php echo $link['postDelete']?>') }"  class="btn" rel="tooltip" title="Delete"><i class="icon-remove"></i></a>
 								</td>
 							</tr>
 							<?php

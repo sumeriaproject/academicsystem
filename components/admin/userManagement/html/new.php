@@ -75,8 +75,8 @@
 									foreach($roleList as $name=>$value){
 									?>
 										<div class="check-line error">
-											<input required type="radio" name="role[]" value="<?=$value['ID']?>" id="c5" class='icheck-me' data-skin="square" data-color="blue" >
-											<label class='inline' for="c5"><?=$value['ROL']?></label>
+											<input required type="radio" name="role[]" value="<?php echo $value['ID']?>" id="c5" class='icheck-me' data-skin="square" data-color="blue" >
+											<label class='inline' for="c5"><?php echo $value['ROL']?></label>
 										</div>
 									<?php
 									}
@@ -93,7 +93,7 @@
 									foreach($courseList as $key=>$value):
 
 									?>	<br/>
-										<?=$key?>
+										<?php echo $key?>
 										<hr/>
 										<br/>
 
@@ -104,8 +104,8 @@
 										?>
 
 											<div class="check-line" style="width: 200px !important;display: block; float: left;">
-												<input type="checkbox" name="course[]" value="<?=$data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" >
-												<label class='inline' for="c5"><?=$data['NAMECOURSE']?></label>
+												<input type="checkbox" name="course[]" value="<?php echo $data['IDCOURSE']?>" class='icheck-me' data-skin="square" data-color="blue" >
+												<label class='inline' for="c5"><?php echo $data['NAMECOURSE']?></label>
 											</div>
 										<?php endforeach; ?>
 
@@ -123,7 +123,7 @@
 							<button type="button" class="btn">Cancel</button>
 						</div>
 
-						<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+						<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 					</form>
 				</div>

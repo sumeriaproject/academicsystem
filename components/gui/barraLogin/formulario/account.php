@@ -37,13 +37,13 @@ if(!isset($GLOBALS["autorizado"])) {
 
 	<div class="menu1">
 	<ul>
-		<li>BIENVENIDO <?=$user[0]['NOMBRE']?></li>
-		<li><a href="<?=$formSaraData?>" >TERMINAR SESION</a></li>
-		<li><a href="<?=$linkAccount?>" >MI CUENTA</a></li>
+		<li>BIENVENIDO <?php echo $user[0]['NOMBRE']?></li>
+		<li><a href="<?php echo $formSaraData?>" >TERMINAR SESION</a></li>
+		<li><a href="<?php echo $linkAccount?>" >MI CUENTA</a></li>
 
 	</ul>
-	<img src="<?=$rutaTema?>/image/face.png" style="width: 35px; float:left; position:relative;top: -35px;left: 974px;" />
-	<img src="<?=$rutaTema?>/image/tw.png" style="width: 35px; float:left;position:relative;top:-35px;left: 891px;" />
+	<img src="<?php echo $rutaTema?>/image/face.png" style="width: 35px; float:left; position:relative;top: -35px;left: 974px;" />
+	<img src="<?php echo $rutaTema?>/image/tw.png" style="width: 35px; float:left;position:relative;top:-35px;left: 891px;" />
 	</div>
 		
 		

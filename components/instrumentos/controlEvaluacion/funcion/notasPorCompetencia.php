@@ -58,7 +58,7 @@
 						$c=0;
 						while(isset($value[$c][0])):
 				?>
-							<td  class="criterio box-title"  title="<? echo $value[$c]['NOMBRE']; ?>" >[<?php echo $value[$c]['ID']; ?>]<br/><?=$value[$c]['PORCENTAJE']; ?>%</td>
+							<td  class="criterio box-title"  title="<?php  echo $value[$c]['NOMBRE']; ?>" >[<?php echo $value[$c]['ID']; ?>]<br/><?php echo $value[$c]['PORCENTAJE']; ?>%</td>
 				<?php
 						$c++;
 						endwhile;

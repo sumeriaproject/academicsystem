@@ -94,7 +94,7 @@
 										<div class="form-actions">
 											<button type="submit" class="btn btn-primary">Guardar</button>
 											<button type="button" class="btn">Cancel</button>
-											<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+											<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 										</div>
 									</form>
 								</div>
@@ -191,7 +191,7 @@
 											<button type="button" class="btn">Cancel</button>
 										</div>
 
-									<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+									<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 									</form>
 								</div>

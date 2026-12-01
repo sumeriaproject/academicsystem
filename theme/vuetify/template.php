@@ -92,7 +92,7 @@
               <v-btn href="/" icon large>
                 <v-icon>mdi-account-box</v-icon>
               </v-btn>
-              <v-btn href="<?=$linkEnd?>" icon large>
+              <v-btn href="<?php echo $linkEnd?>" icon large>
                 <v-icon>mdi-exit-to-app</v-icon>
               </v-btn>
 

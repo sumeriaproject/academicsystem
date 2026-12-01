@@ -16,34 +16,34 @@
       						<div class="control-group">
 								<label for="textfield" class="control-label">Identificación</label>
 								<div class="controls">
-									<?=$userDataByID['IDENT']?>
+									<?php echo $userDataByID['IDENT']?>
 								</div>
 							</div>
 							<div class="control-group">
 								<label for="textfield" class="control-label">Nombre</label>
 								<div class="controls">
-									<?=$userDataByID['NOMBRE']?> <?=$userDataByID['NOMBRE2']?>
+									<?php echo $userDataByID['NOMBRE']?> <?php echo $userDataByID['NOMBRE2']?>
 								</div>
 							</div>
 							<div class="control-group">
 								<label for="textfield" class="control-label">Apellido</label>
 								<div class="controls">
-									<?=$userDataByID['APELLIDO']?> <?=$userDataByID['APELLIDO2']?>
+									<?php echo $userDataByID['APELLIDO']?> <?php echo $userDataByID['APELLIDO2']?>
 								</div>
 							</div>
 							<div class="control-group">
 								<label for="textfield" class="control-label">Correo</label>
 								<div class="controls">
-									<?=$userDataByID['CORREO']?>
+									<?php echo $userDataByID['CORREO']?>
 								</div>
 							</div>
 							<div class="control-group">
 								<label for="textfield" class="control-label">Rol</label>
 								<div class="controls">
-									<?=$userDataByID['ROL']?>
+									<?php echo $userDataByID['ROL']?>
 								</div>
 							</div>
-						<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+						<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 						</form>
 					</div>

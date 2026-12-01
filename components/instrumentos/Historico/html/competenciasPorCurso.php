@@ -27,7 +27,7 @@
 					<table class="table table-nomargin table-bordered">
 						<thead>
 							<tr class='thefilter'>
-								<th>AREA: <?=$areas[$a]['AREA']?></th>
+								<th>AREA: <?php echo $areas[$a]['AREA']?></th>
 								<th>(D)</th>
 								<th>(V)</th>
 							</tr>

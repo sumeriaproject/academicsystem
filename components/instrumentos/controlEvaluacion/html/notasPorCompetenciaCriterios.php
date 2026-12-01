@@ -1,6 +1,6 @@
-<div class="<?=isset($_REQUEST['print'])?'print':''?>" >
+<div class="<?php echo isset($_REQUEST['print'])?'print':''?>" >
 	<?php if(!isset($_REQUEST['print'])) { ?>
-		<a href="<?=$formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
+		<a href="<?php echo $formSaraDataUrl?>" type="submit" class="btn btn-inverse disabled">
 			<i class="icon-white icon-arrow-left"></i>
 			Regresar
 		</a>
@@ -56,7 +56,7 @@
 							$c=0;
 							while(isset($value[$c][0])):
 					?>
-								<td class="criterio box-title"  title="<?php echo $value[$c]['NOMBRE']; ?>" >[<?php echo $value[$c]['ID']; ?>]<br/><?=$value[$c]['PORCENTAJE']; ?>%</td>
+								<td class="criterio box-title"  title="<?php echo $value[$c]['NOMBRE']; ?>" >[<?php echo $value[$c]['ID']; ?>]<br/><?php echo $value[$c]['PORCENTAJE']; ?>%</td>
 					<?php
 							$c++;
 							endwhile;
@@ -90,7 +90,7 @@
 	            }
 				?>
 	            <td style="text-align:center;  padding: 0px !important;" >
-	              <input porcentaje="<?=$value[$c]['PORCENTAJE']; ?>" onchange="actualizarNotaCriterio('<?=$formSaraDataNota; ?>',$(this))" class="<?=$estudiantesPorCurso[$e]['ID']; ?>"  id="<?=$value[$c]['ID']; ?>" type="text" style="text-align:center; width:30px; height:30px; padding:0px; margin:0px" value="<?=$nota; ?>" >
+	              <input porcentaje="<?php echo $value[$c]['PORCENTAJE']; ?>" onchange="actualizarNotaCriterio('<?php echo $formSaraDataNota; ?>',$(this))" class="<?php echo $estudiantesPorCurso[$e]['ID']; ?>"  id="<?php echo $value[$c]['ID']; ?>" type="text" style="text-align:center; width:30px; height:30px; padding:0px; margin:0px" value="<?php echo $nota; ?>" >
 	            </td>
 				<?php
 	          $c++;

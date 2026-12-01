@@ -7,15 +7,15 @@
 	<script>
 		$(document).ready(function(){
 		  $("#sede").change(function(){
-				location.replace("<?=$formSaraDataUrl?>"+"&sede="+$("#sede").val());
+				location.replace("<?php echo $formSaraDataUrl?>"+"&sede="+$("#sede").val());
 		  });
 		});
 	</script>
 	SEDE:
 	<select id="sede">
-		<option <?=($variable['sede']=="")?"selected":""?> value="" >TODAS</option>
+		<option <?php echo ($variable['sede']=="")?"selected":""?> value="" >TODAS</option>
 		<?php foreach($sedeList as $keySede => $valueSede ) { ?>
-			<option <?=($variable['sede']==$valueSede['ID'])?"selected":""?> value="<?=$valueSede['ID']?>" ><?=$valueSede['NOMBRE']?></option>
+			<option <?php echo ($variable['sede']==$valueSede['ID'])?"selected":""?> value="<?php echo $valueSede['ID']?>" ><?php echo $valueSede['NOMBRE']?></option>
 		<?php } ?>
 	</select>
 
@@ -59,10 +59,10 @@
 
 							?>	
 							<tr>
-								<!--td><?=$value['USUARIO']?></td-->
-								<td><?=$value['NOMBRE']?></td>
-								<td><?=isset($userListbyCourse[$key])?$courseList[$userListbyCourse[$key]['IDCOURSE']]['NAMECOURSE']:''?></td>
-								<td class='hidden-1024'><?=$value['IDENT']?></td>
+								<!--td><?php echo $value['USUARIO']?></td-->
+								<td><?php echo $value['NOMBRE']?></td>
+								<td><?php echo isset($userListbyCourse[$key])?$courseList[$userListbyCourse[$key]['IDCOURSE']]['NAMECOURSE']:''?></td>
+								<td class='hidden-1024'><?php echo $value['IDENT']?></td>
 								<td class='hidden-1024'>
                   
                   <?php if($value['ESTADO']==1): ?> <span class='label label-satgreen'>Activo</span> <?php endif; ?>
@@ -73,7 +73,7 @@
                   
                 </td>
 								<td class='hidden-480'>
-									<a style="cursor:pointer" href="<?=$formSaraDataEdit."&optionValue=".$key?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
+									<a style="cursor:pointer" href="<?php echo $formSaraDataEdit."&optionValue=".$key?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
                   <?php
                     /*if ($this->rol == 1):
                   ?>

@@ -9,7 +9,7 @@
 		<div class="row-fluid">
 						<div class="span12">
 							<div class="box box-bordered">
-									<a style="cursor:pointer" onclick="showForm('<?=$link['edit']?>')" class="btn" rel="tooltip" title="Edit"><i class="icon-edit">Editar</i></a>								
+									<a style="cursor:pointer" onclick="showForm('<?php echo $link['edit']?>')" class="btn" rel="tooltip" title="Edit"><i class="icon-edit">Editar</i></a>								
 									<div class="box-title">
 									<h3><i class="icon-edit"></i> Ver Usuario</h3>
 									
@@ -21,25 +21,25 @@
 										<div class="control-group">
 											<label for="textfield" class="control-label">Nombre</label>
 											<div class="controls">
-												<?=$userDataByID['NOMBRE']?>
+												<?php echo $userDataByID['NOMBRE']?>
 											</div>
 										</div>
 										<div class="control-group">
 											<label for="textfield" class="control-label">Apellido</label>
 											<div class="controls">
-												<?=$userDataByID['APELLIDO']?>
+												<?php echo $userDataByID['APELLIDO']?>
 											</div>
 										</div>
 										<div class="control-group">
 											<label for="textfield" class="control-label">Correo</label>
 											<div class="controls">
-												<?=$userDataByID['CORREO']?>
+												<?php echo $userDataByID['CORREO']?>
 											</div>
 										</div>
 										<div class="control-group">
 											<label for="textfield" class="control-label">Rol</label>
 											<div class="controls">
-												<?=$userDataByID['ROL']?>
+												<?php echo $userDataByID['ROL']?>
 											</div>
 										</div>
 										
@@ -63,7 +63,7 @@
 										</div>
 										
 
-									<input type='hidden' name='formSaraData' value="<?=$formSaraData?>">
+									<input type='hidden' name='formSaraData' value="<?php echo $formSaraData?>">
 
 									</form>
 								</div>

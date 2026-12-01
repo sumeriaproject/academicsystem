@@ -11,31 +11,31 @@
 	<title>Sistema Academico</title>
 
 	<!-- Bootstrap -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/bootstrap.min.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/bootstrap.min.css">
 	<!-- Bootstrap responsive -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/bootstrap-responsive.min.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/bootstrap-responsive.min.css">
 	<!-- jQuery UI -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/jquery-ui/smoothness/jquery-ui.css">
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/jquery-ui/smoothness/jquery.ui.theme.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/jquery-ui/smoothness/jquery-ui.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/jquery-ui/smoothness/jquery.ui.theme.css">
 	<!-- PageGuide -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/pageguide/pageguide.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/pageguide/pageguide.css">
 	<!-- Fullcalendar -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/fullcalendar/fullcalendar.css">
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/fullcalendar/fullcalendar.print.css" media="print">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/fullcalendar/fullcalendar.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/fullcalendar/fullcalendar.print.css" media="print">
 	<!-- chosen -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/chosen/chosen.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/chosen/chosen.css">
 	<!-- select2 -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/select2/select2.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/select2/select2.css">
 	<!-- icheck -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/icheck/all.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/icheck/all.css">
 	<!-- Theme CSS -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/style.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/style.css">
 	<!-- Color CSS -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/themes.css">
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/cerural-skin.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/themes.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/cerural-skin.css">
 
 	<!-- multi select -->
-	<link rel="stylesheet" href="<?=$rutaTema?>/css/plugins/multiselect/multi-select.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/multiselect/multi-select.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
       rel="stylesheet">
 
@@ -43,67 +43,67 @@
 	<!-- jQuery -->
 
 	<!-- Nice Scroll -->
-	<script src="<?=$rutaTema?>/js/plugins/nicescroll/jquery.nicescroll.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/nicescroll/jquery.nicescroll.min.js"></script>
 	<!-- jQuery UI -->
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.core.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.widget.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.mouse.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.draggable.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.resizable.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/jquery-ui/jquery.ui.sortable.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.core.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.widget.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.mouse.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.draggable.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.resizable.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/jquery-ui/jquery.ui.sortable.min.js"></script>
 	<!-- Touch enable for jquery UI -->
-	<script src="<?=$rutaTema?>/js/plugins/touch-punch/jquery.touch-punch.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/touch-punch/jquery.touch-punch.min.js"></script>
 	<!-- slimScroll -->
-	<script src="<?=$rutaTema?>/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
 	<!-- Bootstrap -->
-	<script src="<?=$rutaTema?>/js/bootstrap.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/bootstrap.min.js"></script>
 	<!-- vmap -->
-	<script src="<?=$rutaTema?>/js/plugins/vmap/jquery.vmap.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/vmap/jquery.vmap.world.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/vmap/jquery.vmap.sampledata.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/vmap/jquery.vmap.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/vmap/jquery.vmap.world.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/vmap/jquery.vmap.sampledata.js"></script>
 	<!-- Bootbox -->
-	<script src="<?=$rutaTema?>/js/plugins/bootbox/jquery.bootbox.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/bootbox/jquery.bootbox.js"></script>
 	<!-- Flot -->
-	<script src="<?=$rutaTema?>/js/plugins/flot/jquery.flot.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/flot/jquery.flot.bar.order.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/flot/jquery.flot.pie.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/flot/jquery.flot.resize.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/flot/jquery.flot.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/flot/jquery.flot.bar.order.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/flot/jquery.flot.pie.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/flot/jquery.flot.resize.min.js"></script>
 	<!-- imagesLoaded -->
-	<script src="<?=$rutaTema?>/js/plugins/imagesLoaded/jquery.imagesloaded.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/imagesLoaded/jquery.imagesloaded.min.js"></script>
 	<!-- PageGuide -->
-	<script src="<?=$rutaTema?>/js/plugins/pageguide/jquery.pageguide.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/pageguide/jquery.pageguide.js"></script>
 	<!-- FullCalendar -->
-	<script src="<?=$rutaTema?>/js/plugins/fullcalendar/fullcalendar.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/fullcalendar/fullcalendar.min.js"></script>
 	<!-- Chosen -->
-	<script src="<?=$rutaTema?>/js/plugins/chosen/chosen.jquery.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/chosen/chosen.jquery.min.js"></script>
 	<!-- select2 -->
-	<script src="<?=$rutaTema?>/js/plugins/select2/select2.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/select2/select2.min.js"></script>
 	<!-- icheck -->
-	<script src="<?=$rutaTema?>/js/plugins/icheck/jquery.icheck.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/icheck/jquery.icheck.min.js"></script>
 
 	<script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
 
 	<!-- Theme framework -->
-	<script src="<?=$rutaTema?>/js/eakroko.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/eakroko.min.js"></script>
 	<!-- Theme scripts -->
-	<script src="<?=$rutaTema?>/js/application.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/application.min.js"></script>
 	<!-- Just for demonstration -->
-	<script src="<?=$rutaTema?>/js/demonstration.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/demonstration.min.js"></script>
 
-	<script src="<?=$rutaTema?>/js/plugins/datatable/jquery.dataTables.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/TableTools.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/ColReorderWithResize.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/ColVis.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/jquery.dataTables.columnFilter.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/jquery.dataTables.grouping.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/datatable/jquery.dataTables.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/select2/select2.min.js"></script>
-	<script src="<?=$rutaTema?>/js/plugins/multiselect/jquery.multi-select.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/jquery.dataTables.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/TableTools.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/ColReorderWithResize.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/ColVis.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/jquery.dataTables.columnFilter.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/jquery.dataTables.grouping.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/datatable/jquery.dataTables.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/select2/select2.min.js"></script>
+	<script src="<?php echo $rutaTema?>/js/plugins/multiselect/jquery.multi-select.js"></script>
 
 
 
 	<!--[if lte IE 9]>
-		<script src="<?=$rutaTema?>/js/plugins/placeholder/jquery.placeholder.min.js"></script>
+		<script src="<?php echo $rutaTema?>/js/plugins/placeholder/jquery.placeholder.min.js"></script>
 		<script>
 			$(document).ready(function() {
 				$('input, textarea').placeholder();
@@ -112,9 +112,9 @@
 	<![endif]-->
 
 	<!-- Favicon -->
-	<link rel="shortcut icon" href="<?=$rutaTema?>/img/favicon.ico" />
+	<link rel="shortcut icon" href="<?php echo $rutaTema?>/img/favicon.ico" />
 	<!-- Apple devices Homescreen icon -->
-	<link rel="apple-touch-icon-precomposed" href="<?=$rutaTema?>/img/apple-touch-icon-precomposed.png" />
+	<link rel="apple-touch-icon-precomposed" href="<?php echo $rutaTema?>/img/apple-touch-icon-precomposed.png" />
 
 </head>
 
@@ -122,8 +122,8 @@
 	<?php $inicio = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/"); ?>
 	<div id="navigation">
 		<div class="container-fluid">
-			<a href="<?=htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/" id="brand">
-				<img class="brand-logo" src="<?=htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/images/cerural.png" alt="Escudo del Centro Educativo Rural de Restrepo">
+			<a href="<?php echo htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/" id="brand">
+				<img class="brand-logo" src="<?php echo htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/images/cerural.png" alt="Escudo del Centro Educativo Rural de Restrepo">
 				<span class="brand-text">
 					<strong>Centro Educativo Rural</strong>
 					<em>de Restrepo</em>
@@ -161,10 +161,10 @@
 
 				</ul>
 				<div class="dropdown">
-					<a href="#" class='dropdown-toggle' data-toggle="dropdown">Bienvenido(a) <?=$userName?></a>
+					<a href="#" class='dropdown-toggle' data-toggle="dropdown">Bienvenido(a) <?php echo $userName?></a>
 					<ul class="dropdown-menu pull-right">
 						<li>
-							<a href="<?=$linkEnd?>">Terminar sesión</a>
+							<a href="<?php echo $linkEnd?>">Terminar sesión</a>
 						</li>
 					</ul>
 				</div>
@@ -182,7 +182,7 @@
 					<?php if(isset($mensaje) && $mensaje<>""){  ?>
 					<div class="alert alert-info">
 						<h4>Mensaje:</h4>
-						<?=$mensaje?>
+						<?php echo $mensaje?>
 					</div>
 					<?php } ?>
 
@@ -191,7 +191,7 @@
 			</div>
 		</div>
 	</div>
-	<script src="<?=$rutaTema?>/js/cerural-tabletools.js"></script>
+	<script src="<?php echo $rutaTema?>/js/cerural-tabletools.js"></script>
 
 	</body>
 

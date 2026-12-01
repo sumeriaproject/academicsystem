@@ -5,11 +5,11 @@
 	<?php  foreach($grados as $key=>$value){ 
 		$class = ($value['NOMBRENUMERO'] == $grados[$id_grado]['NOMBRENUMERO']) ? 'btn-warning' : 'btn-primary';
 	?>   
-		<a class="btn <?=$class?>" href="<?=$formSaraDataList?>&grado=<?=$value['ID']?>" class="course-link"><?=$value['NOMBRENUMERO']?></a>
+		<a class="btn <?php echo $class?>" href="<?php echo $formSaraDataList?>&grado=<?php echo $value['ID']?>" class="course-link"><?php echo $value['NOMBRENUMERO']?></a>
 	<?php  } ?>	
 	
 	
-	<a class="btn btn-success" href="<?=$formSaraDataNew?>" >Crear Competencia</a> 
+	<a class="btn btn-success" href="<?php echo $formSaraDataNew?>" >Crear Competencia</a> 
 	<div class="clear"></div>
 	
 	
@@ -23,7 +23,7 @@
 			<div class="box box-color box-bordered">
 				<div class="box-title">
 					<h3>
-						AREA: <?=$areas[$a]['AREA']?>
+						AREA: <?php echo $areas[$a]['AREA']?>
 					</h3>
 				</div>
 				<div class="box-content nopadding">
@@ -57,17 +57,17 @@
 							<?php 
 							$c=0;
 							while(isset($competenciasPorArea[$areas[$a]['ID']][$c][0])){?> 
-								<tr class="<?=($competenciasPorArea[$areas[$a]['ID']][$c]['ESTADO'] == 0)?'disabled':''?>" >
-									<td class='small-columns' ><?=$competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR']?></td> 
-									<td class='small-columns' ><?=$competenciasPorArea[$areas[$a]['ID']][$c]['PERIODO']?></td>
-									<td><?=$competenciasPorArea[$areas[$a]['ID']][$c]['COMPETENCIA']?></td>
+								<tr class="<?php echo ($competenciasPorArea[$areas[$a]['ID']][$c]['ESTADO'] == 0)?'disabled':''?>" >
+									<td class='small-columns' ><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR']?></td> 
+									<td class='small-columns' ><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['PERIODO']?></td>
+									<td><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['COMPETENCIA']?></td>
 									<?php if($id_grado != 1) : ?>
-										<td><?=$competenciasPorArea[$areas[$a]['ID']][$c]['BASICO']?></td>
-										<td><?=$competenciasPorArea[$areas[$a]['ID']][$c]['ALTO']?></td>
-										<td><?=$competenciasPorArea[$areas[$a]['ID']][$c]['SUPERIOR']?></td> 
+										<td><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['BASICO']?></td>
+										<td><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['ALTO']?></td>
+										<td><?php echo $competenciasPorArea[$areas[$a]['ID']][$c]['SUPERIOR']?></td> 
 									<?php endif; ?>	
 									<td class='small-columns'>
-										<a style="cursor:pointer" href="<?=$formSaraDataEdit."&optionValue=".$competenciasPorArea[$areas[$a]['ID']][$c]['ID']?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
+										<a style="cursor:pointer" href="<?php echo $formSaraDataEdit."&optionValue=".$competenciasPorArea[$areas[$a]['ID']][$c]['ID']?>" class="btn" rel="tooltip" title="Editar"><i class="icon-edit"></i></a>  
 									</td>
 								</tr>
 							<?php 

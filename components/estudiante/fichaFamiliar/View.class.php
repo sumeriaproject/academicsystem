@@ -1,4 +1,4 @@
-<?
+<?php 
 include_once("core/manager/Context.class.php");
 include_once("core/auth/Sesion.class.php");
 include_once("plugin/filter/generadorFiltros.class.php");
