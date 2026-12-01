@@ -14,16 +14,17 @@ if(!isset($GLOBALS["autorizado"])) {
 	$dataLoginForm  = $this->context->fabricaConexiones->crypto->codificar($dataLoginForm);
 
 	$base = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/");
-	$logo = $base."/images/cerural.png";
+	$logoArchivo = rtrim($this->context->getVariable("raizDocumento"), "/")."/images/cerural.jpg";
+	$logo = $base."/images/cerural.jpg?v=".(is_file($logoArchivo) ? filemtime($logoArchivo) : time());
 	$mensaje = isset($_REQUEST["mensaje"]) ? $_REQUEST["mensaje"] : "";
 
 ?>
 <div id="loginContainer">
 	<div class="login-panel">
 		<section class="login-brand">
-			<img class="login-logo" src="<?php echo htmlspecialchars($logo, ENT_QUOTES, "UTF-8")?>" alt="Escudo del Centro Educativo Rural de Restrepo">
+			<img class="login-logo" src="<?php echo htmlspecialchars($logo, ENT_QUOTES, "UTF-8")?>" alt="Escudo de la Institución Educativa Rural de Restrepo">
 			<p class="login-kicker">Secretaría de Educación · Restrepo, Meta</p>
-			<h1>Centro Educativo Rural de Restrepo</h1>
+			<h1>Institución Educativa Rural de Restrepo</h1>
 			<p class="login-lead">Escuela activa</p>
 		</section>
 		<section class="login-form-side" id="loginBox2">

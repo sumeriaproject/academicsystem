@@ -42,7 +42,7 @@
           <v-list-item>
               <v-list-item-content>
                   <v-list-item-title class="title">
-                      Centro Educativo <br>Rural Restrepo
+                      Institución Educativa<br>Rural de Restrepo
                   </v-list-item-title>
                   <v-list-item-subtitle>
                       Sistema Académico

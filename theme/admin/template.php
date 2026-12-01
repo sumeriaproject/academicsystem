@@ -119,13 +119,17 @@
 </head>
 
 <body>
-	<?php $inicio = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/"); ?>
+	<?php
+		$inicio = rtrim($this->context->getVariable("host").$this->context->getVariable("site"), "/");
+		$escudoArchivo = rtrim($this->context->getVariable("raizDocumento"), "/")."/images/cerural.jpg";
+		$escudo = $inicio."/images/cerural.jpg?v=".(is_file($escudoArchivo) ? filemtime($escudoArchivo) : time());
+	?>
 	<div id="navigation">
 		<div class="container-fluid">
 			<a href="<?php echo htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/" id="brand">
-				<img class="brand-logo" src="<?php echo htmlspecialchars($inicio, ENT_QUOTES, "UTF-8")?>/images/cerural.png" alt="Escudo del Centro Educativo Rural de Restrepo">
+				<img class="brand-logo" src="<?php echo htmlspecialchars($escudo, ENT_QUOTES, "UTF-8")?>" alt="Escudo de la Institución Educativa Rural de Restrepo">
 				<span class="brand-text">
-					<strong>Centro Educativo Rural</strong>
+					<strong>Institución Educativa Rural</strong>
 					<em>de Restrepo</em>
 				</span>
 			</a>

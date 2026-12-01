@@ -50,12 +50,12 @@ body {
 }
 
 .login-logo {
-	width: 188px;
-	max-width: 70%;
+	width: 220px;
+	max-width: 82%;
 	height: auto;
 	background: #fff;
-	border-radius: 50%;
-	padding: 10px;
+	border-radius: 16px;
+	padding: 6px;
 	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
@@ -69,10 +69,10 @@ body {
 
 .login-brand h1 {
 	margin: 10px 0 0;
-	max-width: 320px;
+	max-width: 360px;
 	font-family: Georgia, "Palatino Linotype", Palatino, serif;
-	font-size: 32px;
-	line-height: 1.15;
+	font-size: 28px;
+	line-height: 1.2;
 	font-weight: normal;
 }
 
