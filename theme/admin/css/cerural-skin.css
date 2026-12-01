@@ -6,7 +6,7 @@ body {
 
 #navigation {
 	height: 72px;
-	background: linear-gradient(165deg, #8aaf3e 0%, #5f8a24 54%, #3f5d16 100%) !important;
+	background: linear-gradient(165deg, #4e7a22 0%, #3a5c16 54%, #24380c 100%) !important;
 	border-bottom: 4px solid #fec425;
 	box-shadow: 0 10px 24px rgba(63, 93, 22, 0.18);
 }
