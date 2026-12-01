@@ -254,7 +254,8 @@ class FuncionHistorico{
 
           $nota_final = $notaEstudiante[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["NOTA_FINAL"];
 
-          if(($nota_final*1) < 3 ){
+          $notaNumero = is_numeric(trim((string)$nota_final)) ? (trim((string)$nota_final) + 0) : 0;
+          if($notaNumero < 3){
             $nota_final = "";
           }
 

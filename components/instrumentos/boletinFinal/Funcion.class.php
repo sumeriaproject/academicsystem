@@ -230,7 +230,8 @@ class FuncionboletinFinal{
                         $pdf->SetXY($x+175,$y);
                         $pdf->Cell(15,$alto,@$notaEstudiante[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["DESEMPENIO"],1,0,'C');
                         $nota_final = isset($notaEstudiante[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["NOTA_FINAL"]) ? $notaEstudiante[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["NOTA_FINAL"] : 0;
-                        if(($nota_final*1) < 3 ) {
+                        $notaNumero = is_numeric(trim((string)$nota_final)) ? (trim((string)$nota_final) + 0) : 0;
+                        if($notaNumero < 3) {
                             $nota_final = "";
                         }
                         //$pdf->Cell(15,$alto,$nota_final,1,0,'C');

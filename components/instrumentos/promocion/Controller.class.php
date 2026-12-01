@@ -187,7 +187,8 @@ class Funcionpromocion{
           $pdf->Cell(15,4,$notasCompetencias[$competenciasPorArea[$areas[$a]['ID']][$c]['ID']]["DESEMPENIO"],1,0,'C');
           $pdf->SetXY($xc+15,$yc+4);
 
-          if(($nota_final*1) < 3 || empty($nota_final) ){
+          $notaNumero = is_numeric(trim((string)$nota_final)) ? (trim((string)$nota_final) + 0) : 0;
+          if($notaNumero < 3 || empty($nota_final) ){
             $nota_final = "";
             $competenciasPendientes .= "[ ".$competenciasPorArea[$areas[$a]['ID']][$c]['IDENTIFICADOR']." ] "
                                       .$competencia."\n";
@@ -334,8 +335,9 @@ class Funcionpromocion{
 
         foreach ($competencia  as $idcompetencia => $value) {
           $nota = $notasFinales[$idestudiante][$idcompetencia]["NOTA_FINAL"];
-          if (!empty($nota) && ($nota*1)>=3) {
-            $sumatoriaArea =  $sumatoriaArea + ($nota*1);
+          $notaNumero = is_numeric(trim((string)$nota)) ? (trim((string)$nota) + 0) : 0;
+          if (!empty($nota) && $notaNumero>=3) {
+            $sumatoriaArea =  $sumatoriaArea + $notaNumero;
             $numeroDeNotas++;
           }
         }
