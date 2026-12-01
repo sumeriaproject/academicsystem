@@ -11,7 +11,6 @@ foreach($menuList as $key=>$submenu){
 			?>
 					<li>
 						<a  href="<?php echo $this->makeURL($value['PARAMETRO'],$value['PAGINA'])?>">
-							<i class="icon-plus"></i>
 							<?php echo $value['NOMBRE']?>
 						</a>
 					</li>

@@ -72,7 +72,7 @@
 				<!--td style="padding: 0px !important;" >
 					<?php echo $estudiantesPorCurso[$e]['CODIGO']; ?>
 				</td-->
-				<td style="padding: 0px !important;" >
+				<td class="estudiante" style="padding: 6px 10px !important;" >
 					<?php echo $estudiantesPorCurso[$e]['APELLIDO']; ?>
 					<?php echo $estudiantesPorCurso[$e]['APELLIDO2']; ?>
 					<?php echo $estudiantesPorCurso[$e]['NOMBRE']; ?>

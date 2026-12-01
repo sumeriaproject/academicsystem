@@ -114,13 +114,17 @@ body {
 }
 
 #left,
-#left.sidebar-fixed,
 #content.nav-fixed #left {
-	top: 72px !important;
+	top: 0 !important;
 	width: 250px;
+	padding-top: 10px;
 	background: #fbfcf7 !important;
 	border-right: 1px solid #e3ebc8;
 	box-shadow: none !important;
+}
+
+#left.sidebar-fixed {
+	top: 76px !important;
 }
 
 #main {
@@ -131,15 +135,27 @@ body {
 }
 
 #main > .container-fluid {
-	padding: 22px 18px 32px;
+	padding: 16px 18px 32px;
+}
+
+#main a.btn {
+	margin: 0 10px 14px 0;
+}
+
+.notas-competencia td.estudiante {
+	padding: 6px 10px !important;
 }
 
 #left .subnav {
-	margin: 8px 10px;
+	margin: 0 10px 10px;
 	border-radius: 14px;
 	background: #fff;
 	border: 1px solid #e7efcc;
 	overflow: hidden;
+}
+
+#left .subnav-menu .icon-plus {
+	display: none;
 }
 
 #left .subnav .subnav-title .toggle-subnav {
