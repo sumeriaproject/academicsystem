@@ -13,5 +13,13 @@ if($unBloque["grupo"]==""){
 }
 
 foreach ($estilo as $nombre){
-	echo "<link rel='stylesheet' type='text/css' href='".$rutaBloque."/css/".$nombre."'>\n";
+	$archivoCss = rtrim($this->context->getVariable("raizDocumento"), "/")."/components/";
+	if($unBloque["grupo"]==""){
+		$archivoCss .= $unBloque["nombre"];
+	}else{
+		$archivoCss .= $unBloque["grupo"]."/".$unBloque["nombre"];
+	}
+	$archivoCss .= "/css/".$nombre;
+	$version = is_file($archivoCss) ? filemtime($archivoCss) : time();
+	echo "<link rel='stylesheet' type='text/css' href='".$rutaBloque."/css/".$nombre."?v=".$version."'>\n";
 }

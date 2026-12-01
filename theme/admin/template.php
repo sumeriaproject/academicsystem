@@ -32,7 +32,7 @@
 	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/style.css">
 	<!-- Color CSS -->
 	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/themes.css">
-	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/cerural-skin.css">
+	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/cerural-skin.css?v=<?php echo filemtime(rtrim($this->context->getVariable("raizDocumento"), "/")."/theme/admin/css/cerural-skin.css")?>">
 
 	<!-- multi select -->
 	<link rel="stylesheet" href="<?php echo $rutaTema?>/css/plugins/multiselect/multi-select.css">
