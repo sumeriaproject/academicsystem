@@ -40,13 +40,9 @@ class FuncioncierreFinal{
 		switch($option){
 			case "cierreNotas":
 
-        echo "Cerrando";
         $this->procesarCierre($_REQUEST);
-				/*$variable["option"]="list";
-				$variable["grado"]=$_REQUEST['grado'];
-				$variable["sede"]=$_REQUEST['sede'];
-
-				$this->context->render("cierreFinal",$variable);*/
+        $destino = $this->context->fabricaConexiones->crypto->codificar_url("pagina=cierreFinal", $this->enlace);
+        echo "<script>location.replace(".json_encode($destino).")</script>";
 
 			break;
       case "imprimirBoletines":
@@ -362,7 +358,6 @@ class FuncioncierreFinal{
 
       foreach($notasFinales as $idestudiante => $idcompetencia) {
 
-        echo "<br>ESTUDIANTE:".$idestudiante;
         $sumatoriaArea = 0;
         $numeroDeNotas = 0;
 
