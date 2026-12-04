@@ -328,7 +328,7 @@ class SqluserManagement extends sql
                 $cadena_sql .= "`id_sede` = '" . $variable["usersede"] . "', ";
                 $cadena_sql .= "`nui` = '" . $variable["nui"] . "', ";
                 if ($variable["password"] <> "") {
-                    $cadena_sql .= "`clave` = MD5('" . $variable["password"] . "'), ";
+                    $cadena_sql .= "`clave` = '" . md5($variable["password"]) . "', ";
                 }
                 $cadena_sql .= "`correo` = '" . $variable["email"] . "' ";
                 $cadena_sql .= "WHERE ";
@@ -348,6 +348,9 @@ class SqluserManagement extends sql
                 $cadena_sql .= "`correo`, ";
                 $cadena_sql .= "`usuario`, ";
                 $cadena_sql .= "`clave`, ";
+                $cadena_sql .= "`tipo_identificacion`, ";
+                $cadena_sql .= "`telefono`, ";
+                $cadena_sql .= "`imagen`, ";
                 $cadena_sql .= "`estilo`, ";
                 $cadena_sql .= "`idioma`, ";
                 $cadena_sql .= "`estado` ";
@@ -363,7 +366,10 @@ class SqluserManagement extends sql
                 $cadena_sql .= "'" . $variable['usersede'] . "', ";
                 $cadena_sql .= "'" . $variable['email'] . "', ";
                 $cadena_sql .= "'" . $variable['identificacion'] . "', ";
-                $cadena_sql .= "MD5('" . $variable['identificacion'] . "'), ";
+                $cadena_sql .= "'" . md5($variable['identificacion']) . "', ";
+                $cadena_sql .= "'', ";
+                $cadena_sql .= "'', ";
+                $cadena_sql .= "'', ";
                 $cadena_sql .= "'admin', ";
                 $cadena_sql .= "'es_es', ";
                 $cadena_sql .= "'" . $variable['estado'] . "' ";

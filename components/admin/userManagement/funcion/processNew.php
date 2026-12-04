@@ -6,13 +6,17 @@ if (!isset($GLOBALS["autorizado"])) {
     if (!empty($_POST)) {
         
         $errors                 = array();
+        $this->mensaje['error'] = array();
         $email                  = isset($_REQUEST["email"]) ? trim($_REQUEST["email"]) : "";
-        $this->data['nombre']   = $nombre = trim($_POST["nombre"]);
-        $this->data['apellido'] = $apellido = trim($_POST["apellido"]);
-        $password               = trim($_POST["password"]);
-        $confirm_pass           = trim($_POST["passwordc"]);
+        $_REQUEST["email"]      = $email;
+        $_REQUEST["nombre2"]    = isset($_REQUEST["nombre2"]) ? trim($_REQUEST["nombre2"]) : "";
+        $_REQUEST["apellido2"]  = isset($_REQUEST["apellido2"]) ? trim($_REQUEST["apellido2"]) : "";
+        $_REQUEST["nui"]        = isset($_REQUEST["nui"]) ? strtoupper(trim($_REQUEST["nui"])) : "";
+        $this->data['nombre']   = $nombre = isset($_POST["nombre"]) ? trim($_POST["nombre"]) : "";
+        $this->data['apellido'] = $apellido = isset($_POST["apellido"]) ? trim($_POST["apellido"]) : "";
+        $password               = isset($_POST["password"]) ? trim($_POST["password"]) : "";
+        $confirm_pass           = isset($_POST["passwordc"]) ? trim($_POST["passwordc"]) : "";
         $birthday               = "";
-        $nui                    = $variable['nui'] = strtoupper(trim($variable['nui']));
 
         if ($email <> "") {
             if (!$this->inspector->isValidEmail($email)) {
@@ -36,16 +40,31 @@ if (!isset($GLOBALS["autorizado"])) {
             }
         }
         
-        if (!is_array($_REQUEST["role"])) {
+        if (!isset($_REQUEST["role"]) || !is_array($_REQUEST["role"])) {
             $this->mensaje['error'][] = "- Se debe seleccionar un rol para el usuario";
         }
         
-        if ($_REQUEST["identificacion"] == "") {
+        if (!isset($_REQUEST["identificacion"]) || $_REQUEST["identificacion"] == "") {
             $this->mensaje['error'][] = "- El numero de identificacion es obligatorio";
         }
+
+        $_REQUEST["usersede"] = "";
+        if (isset($_POST["course"]) && is_array($_POST["course"]) && isset($_POST["course"][0]) && $_POST["course"][0] !== "") {
+            $cadena_sql = $this->sql->get("getCursoById", $_POST["course"][0]);
+            $curso      = $this->resource->execute($cadena_sql, "busqueda");
+            if (is_array($curso) && isset($curso[0]["IDSEDE"])) {
+                $_REQUEST["usersede"] = $curso[0]["IDSEDE"];
+            }
+        }
+        if ($_REQUEST["usersede"] === "") {
+            $this->mensaje['error'][] = "- Se debe seleccionar un curso";
+        }
         
-        $cadena_sql = $this->sql->get("searchUserByIdent", $_REQUEST["identificacion"]);
-        $registro   = $this->resource->execute($cadena_sql, "busqueda");
+        $registro = false;
+        if (isset($_REQUEST["identificacion"]) && $_REQUEST["identificacion"] !== "") {
+            $cadena_sql = $this->sql->get("searchUserByIdent", $_REQUEST["identificacion"]);
+            $registro   = $this->resource->execute($cadena_sql, "busqueda");
+        }
         
         if (is_array($registro)) {
             $this->mensaje['error'][] = "- Ya tenemos un registro con este numero de identificacion.";
@@ -60,6 +79,10 @@ if (!isset($GLOBALS["autorizado"])) {
             
             $cadena_sql = $this->sql->get("searchUserByIdent", $_REQUEST["identificacion"]);
             $id         = $this->resource->execute($cadena_sql, "busqueda");
+            if (!is_array($id) || !isset($id[0]['id_usuario'])) {
+                $this->mensaje['error'][] = "- No fue posible crear el registro";
+                return $this->status = FALSE;
+            }
             $id         = $id[0]['id_usuario'];
             
             $this->new_id = $id;
@@ -67,7 +90,7 @@ if (!isset($GLOBALS["autorizado"])) {
             $cadena_sql = $this->sql->get("EliminarSubsistema", $id);
             $result     = $this->resource->execute($cadena_sql, "");
             
-            if (is_array($_POST["role"])) {
+            if (isset($_POST["role"]) && is_array($_POST["role"])) {
                 foreach ($_POST["role"] as $name => $value) {
                     $cadena_sql = $this->sql->get("insertarSubsistema", array(
                         "id" => $id,
@@ -80,7 +103,7 @@ if (!isset($GLOBALS["autorizado"])) {
             $cadena_sql = $this->sql->get("EliminarCursos", $id);
             $result     = $this->resource->execute($cadena_sql, "");
             
-            if (is_array($_POST["course"])) {
+            if (isset($_POST["course"]) && is_array($_POST["course"])) {
                 foreach ($_POST["course"] as $name => $value) {
                     $cadena_sql = $this->sql->get("insertarCurso", array(
                         "id" => $id,
